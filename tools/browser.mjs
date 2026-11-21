@@ -102,10 +102,20 @@ export async function launch({ executable = findBrowser(), args = [] } = {}) {
       else w?.resolve(msg.result)
     } else for (const fn of listeners) fn(msg)
   }
-  const send = (method, params = {}, sessionId) =>
+  // A browser that crashes or stops answering must fail the caller, not leave it waiting for ever.
+  let gone = null
+  ws.onclose = () => {
+    gone = new Error('the browser closed its DevTools socket')
+    for (const w of waiting.values()) w.reject(gone)
+    waiting.clear()
+  }
+  const send = (method, params = {}, sessionId, timeoutMs = 180_000) =>
     new Promise((resolve, reject) => {
+      if (gone) return reject(gone)
       const id = ++seq
-      waiting.set(id, { resolve, reject })
+      const timer = setTimeout(() => waiting.delete(id) && reject(new Error(`${method} got no answer in ${timeoutMs / 1000} s`)), timeoutMs)
+      const settle = (fn) => (value) => (clearTimeout(timer), fn(value))
+      waiting.set(id, { resolve: settle(resolve), reject: settle(reject) })
       ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }))
     })
 
@@ -168,7 +178,7 @@ export async function launch({ executable = findBrowser(), args = [] } = {}) {
         }
       },
       async screenshot(file) {
-        const { data } = await cmd('Page.captureScreenshot', { format: 'png' })
+        const { data } = await send('Page.captureScreenshot', { format: 'png' }, sessionId, 30_000)
         fs.writeFileSync(file, Buffer.from(data, 'base64'))
       },
       /** Run a script before any of the page's own, on every navigation (for test doubles). */

@@ -34,13 +34,18 @@ const strict = process.argv.includes('--strict')
 const shots = process.argv.includes('--shots')
 const BITMAP = 840000
 const results = []
+// on GitHub a failure is also an annotation, so it can be read without opening the log
+const annotate = (text) => process.env.GITHUB_ACTIONS && console.log(`::error title=e2e::${String(text).replace(/s+/g, ' ').slice(0, 400)}`)
+let doing = 'starting the browser'
 const check = (name, ok, detail = '', { net = false } = {}) => {
   const soft = net && !strict
   results.push({ ok: ok || soft })
+  if (!ok && !soft) annotate(`${name}: ${detail}`)
   console.log(`${ok ? 'PASS' : soft ? 'SKIP' : 'FAIL'}  ${name}${net ? ' (net)' : ''}${detail ? `  (${detail})` : ''}`)
   return ok
 }
 const attempt = async (name, fn, opts) => {
+  doing = name
   try {
     const detail = await fn()
     return check(name, true, detail === undefined ? '' : typeof detail === 'string' ? detail : JSON.stringify(detail), opts)
@@ -62,11 +67,20 @@ const fakeWallet = (address) => `
     on() {}, removeListener() {},
   }`
 
+// the whole run takes two or three minutes: one that is still going after fifteen is stuck
+setTimeout(() => {
+  annotate(`stuck in: ${doing}`)
+  console.error(`
+Stopped after 15 minutes, stuck in: ${doing}`)
+  process.exit(1)
+}, 15 * 60_000).unref()
+
 const browser = await launch()
 let failed = false
 try {
   // ------------------------------------------------------------------ part 1
   console.log('\nRuntime, from source (dev server)\n')
+  doing = 'starting the dev server'
   const dev = await createServer({ logLevel: 'error', server: { port: await freePort(), host: '127.0.0.1', strictPort: true } })
   await dev.listen()
   const devUrl = dev.resolvedUrls.local[0].replace(/\/$/, '')
@@ -247,11 +261,13 @@ try {
     { net: true },
   )
 
+  doing = 'closing the dev server'
   await page.close()
   await dev.close()
 
   // ------------------------------------------------------------------ part 2
   console.log('\nBuilt files (vite preview)\n')
+  doing = 'building the examples'
   for (const mode of ['production', 'r3f', '2d', 'module']) await build({ mode, logLevel: 'error' })
   const served = await preview({ logLevel: 'error', preview: { port: await freePort(), host: '127.0.0.1', strictPort: true } })
   const base = served.resolvedUrls.local[0].replace(/\/$/, '')
@@ -324,9 +340,11 @@ try {
     return `${keys.length} exports`
   })
 
+  doing = 'closing the preview server'
   await new Promise((resolve) => served.httpServer.close(resolve))
 } catch (err) {
   failed = true
+  annotate(`${doing}: ${err.message}`)
   console.error(err)
 } finally {
   await browser.close()

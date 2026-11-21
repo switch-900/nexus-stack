@@ -9,7 +9,7 @@ Everything a game needs is already inscribed: three.js, React Three Fiber, Rapie
 - a **runtime** for the parts every Bitmap game writes anyway: districts and parcels, ownership, wallets, names, multiplayer, physics, input.
 
 ```
-git clone <this repo> my-game && cd my-game
+git clone https://github.com/switch-900/nexus-stack my-game && cd my-game
 npm install
 npm run dev            # http://localhost:4000  (?bitmap=840000&nick=switch)
 ```
