@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # no network: runtime logic, registry consistency
+      - run: npm test
+
+      # every module in inscriptions.json still resolves on an ord server
+      - run: npm run verify
+
+      # has a sat: module been reinscribed since inscriptions.lock.json was written?
+      # A moved sat changes every unpinned build, so it should be looked at, not missed.
+      - run: npm run pin -- --check
+
+      # builds all profiles and plays them in headless Chrome against live chain data.
+      # Relay and WebRTC checks are reported but only fail with --strict.
+      - run: npm run test:e2e

@@ -1,0 +1,48 @@
+{
+  "$comment": "Written by `npm run pin`. The inscription each sat: ref pointed at when it ran. `ORD_PIN=1 npm run build` builds against these ids instead of the sat, so the build can never change. Modules an SDK imports internally by sat are not covered.",
+  "pinnedAt": "2026-11-15T20:12:49.273Z",
+  "modules": {
+    "lumamesh": {
+      "ref": "sat:25483050765715",
+      "id": "42df0531830932450a331dba49e1417ade2dfef38f959f14e231ca7b3a34a237i0",
+      "sha256": "5b33000677a7ca04316933c4d0ad15a24f22905e28124f715c2c977dd0f015e0",
+      "bytes": 54021
+    },
+    "bitmap-sdk": {
+      "ref": "sat:25483050779204",
+      "id": "4dc7bc58c80cb1de871ca101a7b9f1ac58ccb21b4ce31bce2a84fb6bfc324881i0",
+      "sha256": "acb40611b270b4dd5fb8b816d1b29f2d669a8bec64f57aac9a4abe1a35ed5ea6",
+      "bytes": 91773
+    },
+    "oodinals-nexus-loader": {
+      "ref": "sat:534764996708771",
+      "id": "701dbae0afdc7142fa1feeda544a174f2113986887a355e290c11b07cd7a8e64i0",
+      "sha256": "eb5e1217f85c14de9157c866f06bc8fa16728713b7fbffdfaecafa6d15cca452",
+      "bytes": 46213
+    },
+    "nexus-wallet": {
+      "ref": "sat:534764996703784",
+      "id": "708a88ded6c42b594734474b288d835f8a20224be592144969090a48949f9321i7",
+      "sha256": "a4a327d748a2629ebec89bcad69243938dc5ed0838b9be40d90a8c8ec677ab44",
+      "bytes": 59020
+    },
+    "0ns": {
+      "ref": "sat:1198483337746674",
+      "id": "dd087a2b4b311167fd0af8273e7dc44a2edb9a229f1aecfbce16773f419f377fi0",
+      "sha256": "70f7d3dacf54934d18f725d53d307babbe97627e6f488be0a035b2ef393ffd2c",
+      "bytes": 94472
+    },
+    "0ns-search": {
+      "ref": "sat:1198483337746674",
+      "id": "dd087a2b4b311167fd0af8273e7dc44a2edb9a229f1aecfbce16773f419f377fi0",
+      "sha256": "70f7d3dacf54934d18f725d53d307babbe97627e6f488be0a035b2ef393ffd2c",
+      "bytes": 94472
+    },
+    "0ns-app": {
+      "ref": "sat:1198483337911643",
+      "id": "fbe3262d8d5c20bfdd994f2a45715610cb1302a459fccfaadca10edba8205c5ai0",
+      "sha256": "2b8a8acec491c935de821439126f29e7d9dfc4edbc404bf9159a1080d0fc6385",
+      "bytes": 252885
+    }
+  }
+}
