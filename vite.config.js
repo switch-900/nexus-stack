@@ -4,6 +4,7 @@ import ordinals from './tools/vite-plugin-ordinals.js'
 export default defineConfig({
   plugins: [
     ordinals({
+      // profile: 'r3f',                     // React Three Fiber instead of plain three.js (see README.md)
       // host: 'https://my-node:8080',       // default: ORD_HOST, then api.0rdinals.com, then ordinals.com
       //                                     // (tools/ord-client.js). Needs --index-sats for sat: refs.
       // budget: 390_000,                    // max bytes after brotli

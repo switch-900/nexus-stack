@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -27,6 +30,6 @@ jobs:
       # A moved sat changes every unpinned build, so it should be looked at, not missed.
       - run: npm run pin -- --check
 
-      # builds all profiles and plays them in headless Chrome against live chain data.
+      # the stack against live chain data in headless Chrome, then the built game, which must load without errors.
       # Relay and WebRTC checks are reported but only fail with --strict.
       - run: npm run test:e2e

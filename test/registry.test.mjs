@@ -37,19 +37,19 @@ test('the shipped registry is consistent', () => {
     for (const dep of mod.requires) assert.equal(byName[dep].kind, 'esm', `${mod.name} requires ${dep}, which cannot be imported`)
   }
   // what the runtime imports by name must be importable
-  for (const name of ['three', 'lumamesh', 'bitmap-sdk', 'oodinals-nexus-loader', 'nexus-wallet', '0ns', 'gltf-draco', 'three-mesh-bvh'])
+  for (const name of ['three', 'lumamesh', 'bitmap-sdk', 'oodinals-nexus-loader', 'nexus-wallet', '0ns', 'gltf-draco', 'three-mesh-bvh', 'orbit-controls', 'transform-controls', 'pako', 'htm'])
     assert.equal(byName[name]?.kind, 'esm', name)
-  for (const name of ['tone', 'phaser', 'p5', 'matter', 'gsap', 'anime', 'scure-btc-signer']) assert.equal(byName[name]?.kind, 'script', name)
+  for (const name of ['tone', 'phaser', 'p5', 'matter', 'gsap', 'anime', 'scure-btc-signer', 'cannon', 'gl-matrix', 'voronoi', 'seedrandom', 'nipplejs', 'lil-gui', 'jszip', 'tensorflow', 'webaudio-tinysynth', 'gltf-exporter'])
+    assert.equal(byName[name]?.kind, 'script', name)
 })
 
-test('every name the runtime imports is in the registry', () => {
+test('every name the source imports is in the registry', () => {
   const { byName } = loadRegistry(REGISTRY, 'r3f')
-  const files = ['src/stack', 'src/r3f', 'src/2d', 'src'].flatMap((dir) =>
-    fs
-      .readdirSync(dir, { withFileTypes: true })
-      .filter((f) => f.isFile() && /\.jsx?$/.test(f.name))
-      .map((f) => path.join(dir, f.name)),
-  )
+  // everything under src/, whatever a game puts there
+  const files = fs
+    .readdirSync('src', { recursive: true })
+    .filter((f) => /\.(jsx?|mjs|tsx?)$/.test(f))
+    .map((f) => path.join('src', f))
   for (const file of files) {
     const source = fs.readFileSync(file, 'utf8')
     for (const [, spec] of source.matchAll(/(?:from\s+|import\s*\(\s*|import\s+)['"]([^'"./][^'"]*)['"]/g)) {
@@ -62,11 +62,23 @@ test('every name the runtime imports is in the registry', () => {
 test('profile r3f: three means r163 everywhere', () => {
   const plain = loadRegistry(REGISTRY)
   const r3f = loadRegistry(REGISTRY, 'r3f')
-  assert.equal(plain.byName.three.version, 'r178')
+  assert.equal(plain.byName.three.version, 'r185')
   assert.equal(r3f.byName.three.version, 'r163')
   assert.equal(r3f.byName.three.path, r3f.byName['three-r163'].path)
   assert.equal(r3f.byPath[r3f.byName.three.path].name, 'three')
   assert.throws(() => loadRegistry(REGISTRY, 'nope'), /no profile/)
+})
+
+test('three r185: the WebGL and WebGPU builds keep their core in the import map', () => {
+  const { byName } = loadRegistry(REGISTRY)
+  // both builds import ./three.core.min.js, which is /content/three.core.min.js beside an
+  // inscription: the core is registered under that URL, and each build must drag it into a build
+  const core = '/content/three.core.min.js'
+  assert.match(byName[core].path, /^\/content\/[0-9a-f]{64}i0$/)
+  assert.equal(byName[core].version, byName.three.version)
+  assert.equal(byName['three/webgpu'].version, byName.three.version)
+  for (const name of ['three', 'three/webgpu']) assert.ok(byName[name].requires.includes(core), `${name} requires its core`)
+  assert.ok(byName['three/tsl'].requires.includes('three/webgpu'))
 })
 
 test('requires and requiresAlso are merged, and unknown names are rejected', (t) => {

@@ -1,7 +1,7 @@
 // joinRoom() against a small in-memory stand-in for Lumamesh: every room member
 // hears every broadcast. This tests the wrapper's own logic (who is a player,
-// interpolation, send pacing, events). `npm run test:net` runs it on the real
-// client at scale, and `npm run test:e2e` through the real relay.
+// interpolation, send pacing, events). `npm run test:e2e` runs it through the
+// real client and relay.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -100,14 +100,19 @@ test('state reaches the other player unreliably and is interpolated', async (t) 
   await until(() => seen.buffer.length === 1)
   assert.deepEqual(seen.sample(), { x: 0, name: 'a' }, 'one packet: that state as it is')
 
-  await wait(120)
   alice.setState({ x: 10, name: 'b' })
   await until(() => seen.buffer.length === 2)
-  const mid = seen.sample() // 60 ms behind real time: between the two packets
-  assert.ok(mid.x > 0 && mid.x < 10, `x interpolated, got ${mid.x}`)
+  // place the two packets around "60 ms ago", where bob samples, so the result
+  // does not depend on how quickly this machine got here
+  const now = performance.now()
+  seen.buffer[0].at = now - 1060
+  seen.buffer[1].at = now + 940
+  const mid = seen.sample()
+  assert.ok(mid.x > 4 && mid.x < 6, `x interpolated, got ${mid.x}`)
   assert.equal(mid.name, 'b', 'values that are not numbers take the newer state')
 
-  await wait(100)
+  seen.buffer[0].at = now - 2000
+  seen.buffer[1].at = now - 1000
   assert.equal(seen.sample().x, 10, 'settles on the newest state')
   assert.ok(sent.every((s) => s.payload.k !== 's' || s.reliable === false), 'state is never queued for redelivery')
 })

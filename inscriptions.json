@@ -2,12 +2,23 @@
   "$comment": "Single source of truth for every on-chain module the stack can import. ref = inscription id, or sat:<number> (latest inscription on that sat), or sat:<number>@<index>. kind = esm (import it), script (classic script, load with libs.script), data (fonts, pages, text: use its URL), part (one piece of a multi-part inscription, not usable alone). requires = bare names the module imports (found and corrected by `npm run probe -- --write`); requiresAlso = names it loads at run time in ways a scan cannot see, kept by hand. Both decide what stays in a build's import map. status: verified = resolved on an ord server with the expected content type by `npm run verify -- --write`; listed = id taken from the publisher's own list, not fetched; unverified = id from a third-party list or its fetch failed.",
   "modules": {
     "three": {
-      "ref": "a4a6f99205628bdc3ca2143a4e380f7ebc576b4414c16dffdb34be28337ffe83i0",
-      "version": "r178",
+      "ref": "cc63a11c1ef571402c1878bc15183ca6182a412e87eba7d9f3a933fa6ddc6241i0",
+      "version": "r185",
       "kind": "esm",
       "group": "core",
       "npm": "three",
-      "source": "Wizards of Ord Elements (brotli, three.module.min.js)",
+      "requiresAlso": [
+        "/content/three.core.min.js"
+      ],
+      "source": "three.module.min.js r185 (WebGL renderer), the same bytes as three@0.185.0 on npm. It imports ./three.core.min.js, which only the import-map entry of that name can turn into an inscription, so every build that uses it carries that entry · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "/content/three.core.min.js": {
+      "ref": "62b098540c2eaeaba69416a5f6cecb1cc0d8e66f3a74e5675fe3ca08134e822fi0",
+      "version": "r185",
+      "kind": "esm",
+      "group": "core",
+      "source": "three.core.min.js r185, the same bytes as three@0.185.0 on npm. Its name is the URL the r185 WebGL and WebGPU builds ask for: \"./three.core.min.js\" beside /content/<id>. One page can map it to one core only, so the r180 builds, which ask for the same URL, are not registered · BitmapIndexer code index",
       "status": "verified"
     },
     "lumamesh": {
@@ -97,13 +108,6 @@
         "three"
       ],
       "source": "GLTFLoader + DRACOLoader bundle (ordengine template, built for r163) · 0rdinals.com public goods",
-      "status": "verified"
-    },
-    "gltf-loader": {
-      "ref": "614855c7c7541594c846a96a81db7bcedaff2831711e3b89670aba4c2fefb404i0",
-      "kind": "script",
-      "group": "3d",
-      "source": "Classic script: needs a writable window.THREE and sets THREE.GLTFLoader. Use gltf-draco instead, which is an ES module",
       "status": "verified"
     },
     "three-mesh-bvh": {
@@ -214,7 +218,7 @@
       "ref": "609b117277f1e9c9f27f358fe02db34e13d08915bbcea18770dc36f5f3afcbb2i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "npm": "react",
       "version": "18"
@@ -226,7 +230,7 @@
       "requires": [
         "react"
       ],
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "npm": "react-dom"
     },
@@ -237,7 +241,7 @@
       "requires": [
         "react-dom"
       ],
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "npm": "react-dom/client"
     },
@@ -248,7 +252,7 @@
       "requires": [
         "react"
       ],
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "npm": "react/jsx-runtime"
     },
@@ -270,7 +274,7 @@
         "react/jsx-runtime",
         "three"
       ],
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "npm": "@react-three/fiber"
     },
@@ -278,7 +282,7 @@
       "ref": "ded46f972b0f85ea041359cd94a7878a5e902126fb34ee11dbed1c9ae4dfb1ebi0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -311,7 +315,7 @@
     "rapier-wasm": {
       "ref": "e97c8a04520b72d64020a84afd868e7960b8fb1a9ea124d3d9e0d452469d5313i0",
       "kind": "part",
-      "status": "listed",
+      "status": "verified",
       "source": "Rapier wasm, part 1 of 4 of one brotli stream (then 9fd71501...b372 i0-i2). A part is not valid content on its own: some servers answer /content with 500, so loaders read it from /r/tx",
       "group": "physics"
     },
@@ -439,14 +443,14 @@
       "ref": "a78ab4803a3bffd823f11d07beec6bb1acc4bf1291c14b171f407a2fdd354140i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified"
     },
     "@use-gesture/react": {
       "ref": "609b66a0094944918cf2559d1abf0594a07480448e43f54cccef488332074623i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "react"
@@ -456,7 +460,7 @@
       "ref": "effe98d082131314b11e42f59ac9337ef04593bd51f17677e4caedfcb909e325i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -469,7 +473,7 @@
       "ref": "ffffc61e639cb9b9c9f83bb5d2b3048e4f04d2aa8336bf3fabab86b8d3f36e88i1",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -482,7 +486,7 @@
       "ref": "a11cfb88aceb35ee0e75a088d04ffb17cde8c2563dc2d6c0b7fa56eeb28cfbc9i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -495,7 +499,7 @@
       "ref": "a11cc72f15b96f6950ce7d7c4ffef8303db6e697293a96850a289aa078b6cb74i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -507,7 +511,7 @@
       "ref": "a11c58cd8c4c48e18cb1c1b0bc87a8be021f3e76c5afe09277e6353bc3e183dai0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "react",
@@ -518,7 +522,7 @@
       "ref": "609bad601cdafa4d4a2622bbd9f4ebfdd278b8c5ea1efeb0d468db33f871fffai2",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "react",
@@ -529,14 +533,14 @@
       "ref": "e61e018322265768010a2a88751510e9abb0591ed49e39cc3781f44716b912f0i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified"
     },
     "material-composer": {
       "ref": "ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i4",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified",
       "requires": [
         "three"
@@ -546,7 +550,7 @@
       "ref": "ffffc61e639cb9b9c9f83bb5d2b3048e4f04d2aa8336bf3fabab86b8d3f36e88i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -558,7 +562,7 @@
       "ref": "ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i1",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified",
       "requires": [
         "three"
@@ -568,7 +572,7 @@
       "ref": "ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i2",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -580,7 +584,7 @@
       "ref": "ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i3",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "three"
@@ -590,7 +594,7 @@
       "ref": "fffff8af34fb45dfac622a385bb6846a3c206595e6cb4daa04a7a90ed02bc833i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified",
       "requires": [
         "three"
@@ -600,7 +604,7 @@
       "ref": "ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -613,7 +617,7 @@
       "ref": "c0de975da1f3e39cf1cc64eec4c9806d9ae3c0a1f585a95ee152ed655e5f291ei0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "miniplex",
@@ -624,7 +628,7 @@
       "ref": "c0de1c2494d23616f14ad5e55e9c9ac4dc91e3908e3de0ad13f4b9009ae20bcai1",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -636,7 +640,7 @@
       "ref": "c0de1c2494d23616f14ad5e55e9c9ac4dc91e3908e3de0ad13f4b9009ae20bcai2",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "react"
@@ -646,7 +650,7 @@
       "ref": "c0de1c2494d23616f14ad5e55e9c9ac4dc91e3908e3de0ad13f4b9009ae20bcai3",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "three"
@@ -656,7 +660,7 @@
       "ref": "c0de9e420433afaed5bdf59ad4f9bf84797304af067ac68c63ad509e0b927205i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -669,38 +673,38 @@
       "ref": "9200c4fe863cec5cd22fe31279e18a51dea437d8d0c2856a5fe239679fb96f58i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified"
     },
     "simplex-noise": {
       "ref": "424c377edc7b1ee294114b826a1d481421ec256a20aaf8d4fa25068a9187ac10i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified"
     },
     "alea": {
       "ref": "b84e5be46252ecf755d161cc5751df86dc1aa41b03a4eb49e6a594799a93887bi0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified"
     },
     "/v135/react-dom@18.3.1/es2022/client.js": {
       "ref": "4d9308ce08bed11c028acb3d1dd964ea0e9809f51daf141ca0760e745a8070aei0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01",
+      "source": "ordengine import map v3",
       "status": "verified",
       "requires": [
         "react-dom"
       ]
     },
     "ecs": {
-      "ref": "eccc13097d15017a9ea7686380253d94ff8855d0cace3c21206e37650f9a5273i0",
+      "ref": "eccced167a28a837669318b8b3446cc7570d42fcb16f973981504a25b947fefbi0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01. Note: the public-goods page lists a different ecs id, eccced167a28a837669318b8b3446cc7570d42fcb16f973981504a25b947fefbi0",
+      "source": "ordengine import map v3 (also the id on the 0rdinals.com public-goods page): the miniplex world and system store, with SystemHookWrapper, addSystem and removeSystem, which world-tools-1 imports",
       "status": "verified",
       "requires": [
         "miniplex",
@@ -714,7 +718,7 @@
       "ref": "c36976f076375baa6e7d778879b466baaf0b49e87af8808cff6d08239049376ei0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified",
       "requires": [
         "react",
@@ -725,7 +729,7 @@
       "ref": "c0dec9591190449efc84e972ebc6b96e98a6ce971faa79357e0e688167934131i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified",
       "requires": [
         "@react-three/fiber",
@@ -739,7 +743,7 @@
       "ref": "c0ded73640f3a5094b2ebf32d18625005a00271cd42ee7fa62f6c6f61f97bbc3i0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified",
       "requires": [
         "@react-three/drei",
@@ -750,7 +754,7 @@
       "ref": "c0decdd785a4cfb37a4fce01f62386dec5be5e91a27bf09d121167e473b3cc9fi0",
       "kind": "esm",
       "group": "r3f",
-      "source": "ordengine import map v1.01 · 0rdinals.com public goods",
+      "source": "ordengine import map v3 · 0rdinals.com public goods",
       "status": "verified",
       "requires": [
         "three"
@@ -767,13 +771,6 @@
         "react",
         "three"
       ]
-    },
-    "ordengine-importmap": {
-      "ref": "5d82695b820a676ba23cda5390249f295eacb1a97e4df20fc02eaa501bd20eedi0",
-      "kind": "script",
-      "group": "r3f-extra",
-      "source": "ordengine import map v1.01: a classic script that adds an import map to the page. Not needed here (the build writes its own); kept as the reference for the names the R3F modules expect",
-      "status": "verified"
     },
     "tailwind": {
       "ref": "609b117277f1e9c9f27f358fe02db34e13d08915bbcea18770dc36f5f3afcbb2i2",
@@ -891,6 +888,248 @@
       "group": "r3f",
       "aliasFor": "bitmap-mondrian",
       "source": "Name the inscribed R3F modules use for bitmap-mondrian",
+      "status": "verified"
+    },
+    "three/webgpu": {
+      "ref": "767ceb2e5693efa670f316e377111f818791c0198379a2c364cb437192c329cai0",
+      "version": "r185",
+      "kind": "esm",
+      "group": "webgpu",
+      "requiresAlso": [
+        "/content/three.core.min.js"
+      ],
+      "source": "three.webgpu.min.js r185, the same bytes as three@0.185.0 on npm: WebGPURenderer (WebGL 2 where there is no WebGPU), node materials, TSL. It shares its core with three, so use it in the plain profile only · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "three/tsl": {
+      "ref": "cb95c951bff19b6ed9e166844a59d97336dfe8ba35ea65f77a8aa67a4434bd35i0",
+      "version": "r185",
+      "kind": "esm",
+      "group": "webgpu",
+      "requires": [
+        "three/webgpu"
+      ],
+      "source": "three.tsl.min.js r185, the same bytes as three@0.185.0 on npm: the TSL functions, re-exported from three/webgpu · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "three-addons-webgpu": {
+      "ref": "80717f8cbed9d45b17cc8161e4e3805a5b465264e1a678e2a9abfed861c7c36ci0",
+      "version": "0.181.0",
+      "kind": "esm",
+      "group": "webgpu",
+      "requires": [
+        "three",
+        "three/tsl",
+        "three/webgpu"
+      ],
+      "source": "\"Combined Three.js Addons for Ordinals\", built from three 0.181.0: GLTFLoader, HDRLoader, OrbitControls, BufferGeometryUtils and TSL post-processing (bloom, fxaa, film, rgbShift, sobel, dotScreen, gaussianBlur, anamorphic) · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "tsl-textures": {
+      "ref": "4cc323eec10931cb7f3b46df25288687af0928d0b0eba002f1b51c09cddcac52i0",
+      "version": "2.5.0",
+      "kind": "esm",
+      "group": "webgpu",
+      "requires": [
+        "three",
+        "three/tsl"
+      ],
+      "source": "TSL Textures: procedural textures as TSL nodes (marble, wood, planet, clouds, camouflage ...) · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "orbit-controls": {
+      "ref": "1c59d4d184bfaadf33e641456d540dba14edc8d383d84634a418d75f149e1683i0",
+      "kind": "esm",
+      "group": "3d",
+      "requires": [
+        "three"
+      ],
+      "source": "OrbitControls as an ES module. fbf7d45f...6542i0 is the same bytes inscribed again without compression · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "transform-controls": {
+      "ref": "e8a6602b7d5246fae0364aba2e038ef53d9698359b6baa2769a632f0e2297e44i0",
+      "version": "0.163.0",
+      "kind": "esm",
+      "group": "3d",
+      "requires": [
+        "three"
+      ],
+      "source": "TransformControls from three 0.163.0: the move / rotate / scale gizmo · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "troika-three-text": {
+      "ref": "bc8d0dc63c22808e9ae718ea96d216b00d05866b6a354b40fff4342fa068c670i0",
+      "version": "0.47.2",
+      "kind": "esm",
+      "group": "r3f",
+      "source": "SDF text for three.js. Reads a global THREE instead of importing three, so set window.THREE first. Works on r163 (the R3F profile); on r185 `new Text()` throws, because three now assigns customDepthMaterial and this build defines it as a getter. Its default font comes from a CDN: give it an on-chain font URL · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "model-viewer": {
+      "ref": "d086a0994d7bdea2f8218a383a619219b5e84d2b3499c9d23cbd7b3e301c7092i0",
+      "version": "3.5.0",
+      "kind": "esm",
+      "group": "r3f",
+      "requires": [
+        "three"
+      ],
+      "source": "Google <model-viewer>: importing it defines the custom element. It imports names three.js dropped after r163 (DisplayP3ColorSpace), so it links only where three means r163: the R3F profile · ordinalpublicgoods list",
+      "status": "verified"
+    },
+    "gltf-exporter": {
+      "ref": "9d67d0a673ab137b324c7cdf54502e4cdfe556dab2843d29a90b1e3ac61bab31i0",
+      "kind": "script",
+      "group": "3d",
+      "source": "Classic script from the old examples/js: needs a writable window.THREE and sets THREE.GLTFExporter · ordinalpublicgoods list",
+      "status": "verified"
+    },
+    "avatar-default": {
+      "ref": "609b4b19a41e89ee3274c4455036ff19ff0ae17426e4891bebf689997dbdca3bi0",
+      "kind": "data",
+      "group": "3d",
+      "source": "VRM 0.x avatar (model/gltf-binary), the default model of world-tools-1. Load it with loadGLTF and libs.vrm()",
+      "status": "verified"
+    },
+    "cannon": {
+      "ref": "8ffaf83f5cdf6ea015cee10328637ad1fe08031bec4ea6c68147f8fb0a9d7be4i0",
+      "version": "0.6.2",
+      "kind": "script",
+      "group": "physics",
+      "source": "cannon.js: 3D rigid bodies in plain JavaScript, no wasm (sets window.CANNON) · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "gl-matrix": {
+      "ref": "142fc1e5b19190a63b5c4c5f8a4707645c48a3985badc881a7092a25f18d3ecei0",
+      "version": "3.4.1",
+      "kind": "script",
+      "group": "util",
+      "source": "gl-matrix: vectors, matrices and quaternions on typed arrays (sets window.glMatrix) · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "voronoi": {
+      "ref": "f65668b01545cdc9d59327214b07b710dcaebe55c8053ab59bf9eeb28bdd5aa5i0",
+      "kind": "script",
+      "group": "util",
+      "source": "Raymond Hill's Voronoi: cells, edges and vertices from a set of sites (sets window.Voronoi) · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "seedrandom": {
+      "ref": "c192f63c1990ee1377d51de1f5b6820eac412aa779d717b9497806a072ea49f6i0",
+      "kind": "script",
+      "group": "util",
+      "source": "seedrandom: adds Math.seedrandom and no window global. For code ported from elsewhere; new code should use the stack's chain-seeded rng() · ordinalpublicgoods list",
+      "status": "verified"
+    },
+    "nipplejs": {
+      "ref": "dbf730eecd11c5cdc396ca062bfdcc8672366b7bcc3a36fd74d317db543a3806i0",
+      "version": "0.9.0",
+      "kind": "script",
+      "group": "util",
+      "source": "nipplejs: on-screen touch joystick (sets window.nipplejs) · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "lil-gui": {
+      "ref": "17e7d4c7e356c66e70958fae701c1107605fc4202f3c77bb67e5684a7abd3bc8i0",
+      "version": "0.20.0",
+      "kind": "script",
+      "group": "util",
+      "source": "lil-gui: tweak-values panel for plain three.js (sets window.lil; the class is lil.GUI) · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "pako": {
+      "ref": "fba6f95fb1152db43304a27dce8cb8c65509eba6ab0b6958cedeb33e5f443077i0",
+      "version": "2.1.0",
+      "kind": "esm",
+      "group": "util",
+      "source": "pako: zlib / gzip. Already loaded by gltf-draco and drei, which import it by URL · ordinalpublicgoods list",
+      "status": "verified"
+    },
+    "jszip": {
+      "ref": "372c5388030820daed356d25d7a1218d0b88d78a6d051d27c91d0f25ac4c3c5ei0",
+      "version": "3.10.1",
+      "kind": "script",
+      "group": "util",
+      "source": "JSZip: read and write zip files (sets window.JSZip) · ordinalpublicgoods list",
+      "status": "verified"
+    },
+    "htm": {
+      "ref": "65035174d0dd81079dadec7e33808c8db77e0683ae5fca330ca992e3f631517fi0",
+      "version": "3.1.1",
+      "kind": "esm",
+      "group": "util",
+      "source": "htm: JSX-like tagged templates with no compile step, htm.bind(React.createElement) · ordinalpublicgoods list",
+      "status": "verified"
+    },
+    "tensorflow": {
+      "ref": "8fb33562fca70133dd167f3f9e6fc02314f947cadd067f1a9da07280e5044a3fi0",
+      "version": "4.22.0",
+      "kind": "script",
+      "group": "util",
+      "source": "TensorFlow.js (sets window.tf). 1.4 MB of script once unpacked: load it only when it is needed · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "mit-license": {
+      "ref": "1d29d38edc8077746d4bbbcffb2eaccc0a4dc125bb35a754b8041f21145571b2i0",
+      "kind": "data",
+      "group": "util",
+      "source": "The MIT licence text (text/plain). Inscribed modules cite it by URL in their header instead of repeating it · inscribed-packages list (boppleton)",
+      "status": "verified"
+    },
+    "webaudio-tinysynth": {
+      "ref": "5959277691c6b2985d264769bdd08cf34193c9f6afe0ab5287f92cb7bd2f6059i0",
+      "kind": "script",
+      "group": "audio",
+      "source": "WebAudioTinySynth: a General MIDI synthesiser with no sample files (sets window.WebAudioTinySynth) · BitmapIndexer code index",
+      "status": "verified"
+    },
+    "world-tools-1": {
+      "ref": "609dacfa9f257635b4f25a6196a4cbed59701462fa27925bf7554d24bebeeeb9i0",
+      "kind": "esm",
+      "group": "r3f",
+      "requires": [
+        "@pixiv/three-vrm",
+        "@pixiv/three-vrm-animation",
+        "@react-spring/web",
+        "@react-three/drei",
+        "@react-three/fiber",
+        "ecs",
+        "gltfAndDraco",
+        "react",
+        "react/jsx-runtime",
+        "shaderNoiseFunctions",
+        "three",
+        "vrm-utils"
+      ],
+      "source": "ordengine import map v3: World and WorldLoader (an R3F canvas with the ecs systems), a VRM avatar component, useBakedTexture, and the ids of about 30 character animations (QUATERNIUS_ANIMATIONS_1 to 3)",
+      "status": "verified"
+    },
+    "shaderNoiseFunctions": {
+      "ref": "f4207b8dd437c7ae421756397d1b5022a0caa6b7b4908cb0f174587d0da69625i0",
+      "kind": "esm",
+      "group": "r3f",
+      "aliasFor": "shader-noise",
+      "source": "Name the inscribed R3F modules use for shader-noise",
+      "status": "verified"
+    },
+    "useCollider": {
+      "ref": "a2fc9311fabf1243566aaeb4f1c7bcc62b72849b82fd358ed2cc00a61a582c7di0",
+      "kind": "esm",
+      "group": "r3f",
+      "aliasFor": "use-collider",
+      "requires": [
+        "@react-three/fiber",
+        "react",
+        "statery"
+      ],
+      "source": "Name the inscribed R3F modules use for use-collider",
+      "status": "verified"
+    },
+    "ordengine-importmap": {
+      "ref": "c0de75106d9fab0dfe69060aac6248cfad9e4a3ad8375ce1d31b007e30ddfd5ci0",
+      "kind": "script",
+      "group": "r3f-extra",
+      "source": "react-three-fiber import map v3 (bop.609.bitmap): a classic script that adds 53 names, built around three r163, to the page. Not loaded here, because the build writes its own map; it is the reference the R3F group follows id for id",
       "status": "verified"
     }
   },

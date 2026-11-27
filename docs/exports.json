@@ -1,18 +1,16 @@
 {
-  "probedAt": "2026-11-15T20:13:47.586Z",
+  "probedAt": "2026-11-27T10:17:52.448Z",
   "profiles": {
     "default": {
       "three": {
-        "path": "/content/a4a6f99205628bdc3ca2143a4e380f7ebc576b4414c16dffdb34be28337ffe83i0",
+        "path": "/content/cc63a11c1ef571402c1878bc15183ca6182a412e87eba7d9f3a933fa6ddc6241i0",
         "kind": "esm",
         "status": 200,
         "type": "text/javascript; charset=utf-8",
         "source": "cache",
-        "bytes": 337801,
+        "bytes": 365552,
         "imports": [],
-        "urlImports": [
-          "/content/35aee6992ab002de22acf9df65e7067779512a8038e131a3af6c1757a6da90f5i0"
-        ],
+        "urlImports": [],
         "exports": [
           "ACESFilmicToneMapping",
           "AddEquation",
@@ -45,6 +43,7 @@
           "BasicDepthPacking",
           "BasicShadowMap",
           "BatchedMesh",
+          "BezierInterpolant",
           "Bone",
           "BooleanKeyframeTrack",
           "Box2",
@@ -69,6 +68,7 @@
           "Color",
           "ColorKeyframeTrack",
           "ColorManagement",
+          "Compatibility",
           "CompressedArrayTexture",
           "CompressedCubeTexture",
           "CompressedTexture",
@@ -78,6 +78,7 @@
           "ConstantColorFactor",
           "Controls",
           "CubeCamera",
+          "CubeDepthTexture",
           "CubeReflectionMapping",
           "CubeRefractionMapping",
           "CubeTexture",
@@ -127,6 +128,7 @@
           "EquirectangularRefractionMapping",
           "Euler",
           "EventDispatcher",
+          "ExternalTexture",
           "ExtrudeGeometry",
           "FileLoader",
           "Float16BufferAttribute",
@@ -149,6 +151,7 @@
           "GreaterStencilFunc",
           "GridHelper",
           "Group",
+          "HTMLTexture",
           "HalfFloatType",
           "HemisphereLight",
           "HemisphereLightHelper",
@@ -169,6 +172,7 @@
           "InterleavedBuffer",
           "InterleavedBufferAttribute",
           "Interpolant",
+          "InterpolateBezier",
           "InterpolateDiscrete",
           "InterpolateLinear",
           "InterpolateSmooth",
@@ -213,6 +217,7 @@
           "LoopRepeat",
           "MOUSE",
           "Material",
+          "MaterialBlending",
           "MaterialLoader",
           "MathUtils",
           "Matrix2",
@@ -246,9 +251,12 @@
           "NeverStencilFunc",
           "NoBlending",
           "NoColorSpace",
+          "NoNormalPacking",
           "NoToneMapping",
           "NormalAnimationBlendMode",
           "NormalBlending",
+          "NormalGAPacking",
+          "NormalRGPacking",
           "NotEqualCompare",
           "NotEqualDepth",
           "NotEqualStencilFunc",
@@ -287,9 +295,11 @@
           "Quaternion",
           "QuaternionKeyframeTrack",
           "QuaternionLinearInterpolant",
+          "R11_EAC_Format",
           "RED_GREEN_RGTC2_Format",
           "RED_RGTC1_Format",
           "REVISION",
+          "RG11_EAC_Format",
           "RGBADepthPacking",
           "RGBAFormat",
           "RGBAIntegerFormat",
@@ -340,8 +350,10 @@
           "ReplaceStencilOp",
           "ReverseSubtractEquation",
           "RingGeometry",
+          "SIGNED_R11_EAC_Format",
           "SIGNED_RED_GREEN_RGTC2_Format",
           "SIGNED_RED_RGTC1_Format",
+          "SIGNED_RG11_EAC_Format",
           "SRGBColorSpace",
           "SRGBTransfer",
           "Scene",
@@ -386,6 +398,426 @@
           "Texture",
           "TextureLoader",
           "TextureUtils",
+          "Timer",
+          "TimestampQuery",
+          "TorusGeometry",
+          "TorusKnotGeometry",
+          "Triangle",
+          "TriangleFanDrawMode",
+          "TriangleStripDrawMode",
+          "TrianglesDrawMode",
+          "TubeGeometry",
+          "UVMapping",
+          "Uint16BufferAttribute",
+          "Uint32BufferAttribute",
+          "Uint8BufferAttribute",
+          "Uint8ClampedBufferAttribute"
+        ],
+        "total": 441,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": "r185"
+        },
+        "ok": true,
+        "ms": 1073
+      },
+      "/content/three.core.min.js": {
+        "path": "/content/62b098540c2eaeaba69416a5f6cecb1cc0d8e66f3a74e5675fe3ca08134e822fi0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 385390,
+        "imports": [],
+        "urlImports": [],
+        "exports": [
+          "ACESFilmicToneMapping",
+          "AddEquation",
+          "AddOperation",
+          "AdditiveAnimationBlendMode",
+          "AdditiveBlending",
+          "AgXToneMapping",
+          "AlphaFormat",
+          "AlwaysCompare",
+          "AlwaysDepth",
+          "AlwaysStencilFunc",
+          "AmbientLight",
+          "AnimationAction",
+          "AnimationClip",
+          "AnimationLoader",
+          "AnimationMixer",
+          "AnimationObjectGroup",
+          "AnimationUtils",
+          "ArcCurve",
+          "ArrayCamera",
+          "ArrowHelper",
+          "AttachedBindMode",
+          "Audio",
+          "AudioAnalyser",
+          "AudioContext",
+          "AudioListener",
+          "AudioLoader",
+          "AxesHelper",
+          "BackSide",
+          "BasicDepthPacking",
+          "BasicShadowMap",
+          "BatchedMesh",
+          "BezierInterpolant",
+          "Bone",
+          "BooleanKeyframeTrack",
+          "Box2",
+          "Box3",
+          "Box3Helper",
+          "BoxGeometry",
+          "BoxHelper",
+          "BufferAttribute",
+          "BufferGeometry",
+          "BufferGeometryLoader",
+          "ByteType",
+          "Cache",
+          "Camera",
+          "CameraHelper",
+          "CanvasTexture",
+          "CapsuleGeometry",
+          "CatmullRomCurve3",
+          "CineonToneMapping",
+          "CircleGeometry",
+          "ClampToEdgeWrapping",
+          "Clock",
+          "Color",
+          "ColorKeyframeTrack",
+          "ColorManagement",
+          "Compatibility",
+          "CompressedArrayTexture",
+          "CompressedCubeTexture",
+          "CompressedTexture",
+          "CompressedTextureLoader",
+          "ConeGeometry",
+          "ConstantAlphaFactor",
+          "ConstantColorFactor",
+          "Controls",
+          "CubeCamera",
+          "CubeDepthTexture",
+          "CubeReflectionMapping",
+          "CubeRefractionMapping",
+          "CubeTexture",
+          "CubeTextureLoader",
+          "CubeUVReflectionMapping",
+          "CubicBezierCurve",
+          "CubicBezierCurve3",
+          "CubicInterpolant",
+          "CullFaceBack",
+          "CullFaceFront",
+          "CullFaceFrontBack",
+          "CullFaceNone",
+          "Curve",
+          "CurvePath",
+          "CustomBlending",
+          "CustomToneMapping",
+          "CylinderGeometry",
+          "Cylindrical",
+          "Data3DTexture",
+          "DataArrayTexture",
+          "DataTexture",
+          "DataTextureLoader",
+          "DataUtils",
+          "DecrementStencilOp",
+          "DecrementWrapStencilOp",
+          "DefaultLoadingManager",
+          "DepthFormat",
+          "DepthStencilFormat",
+          "DepthTexture",
+          "DetachedBindMode",
+          "DirectionalLight",
+          "DirectionalLightHelper",
+          "DiscreteInterpolant",
+          "DodecahedronGeometry",
+          "DoubleSide",
+          "DstAlphaFactor",
+          "DstColorFactor",
+          "DynamicCopyUsage",
+          "DynamicDrawUsage",
+          "DynamicReadUsage",
+          "EdgesGeometry",
+          "EllipseCurve",
+          "EqualCompare",
+          "EqualDepth",
+          "EqualStencilFunc",
+          "EquirectangularReflectionMapping",
+          "EquirectangularRefractionMapping",
+          "Euler",
+          "EventDispatcher",
+          "ExternalTexture",
+          "ExtrudeGeometry",
+          "FileLoader",
+          "Float16BufferAttribute",
+          "Float32BufferAttribute",
+          "FloatType",
+          "Fog",
+          "FogExp2",
+          "FramebufferTexture",
+          "FrontSide",
+          "Frustum",
+          "FrustumArray",
+          "GLBufferAttribute",
+          "GLSL1",
+          "GLSL3",
+          "GreaterCompare",
+          "GreaterDepth",
+          "GreaterEqualCompare",
+          "GreaterEqualDepth",
+          "GreaterEqualStencilFunc",
+          "GreaterStencilFunc",
+          "GridHelper",
+          "Group",
+          "HTMLTexture",
+          "HalfFloatType",
+          "HemisphereLight",
+          "HemisphereLightHelper",
+          "IcosahedronGeometry",
+          "ImageBitmapLoader",
+          "ImageLoader",
+          "ImageUtils",
+          "IncrementStencilOp",
+          "IncrementWrapStencilOp",
+          "InstancedBufferAttribute",
+          "InstancedBufferGeometry",
+          "InstancedInterleavedBuffer",
+          "InstancedMesh",
+          "Int16BufferAttribute",
+          "Int32BufferAttribute",
+          "Int8BufferAttribute",
+          "IntType",
+          "InterleavedBuffer",
+          "InterleavedBufferAttribute",
+          "Interpolant",
+          "InterpolateBezier",
+          "InterpolateDiscrete",
+          "InterpolateLinear",
+          "InterpolateSmooth",
+          "InterpolationSamplingMode",
+          "InterpolationSamplingType",
+          "InvertStencilOp",
+          "KeepStencilOp",
+          "KeyframeTrack",
+          "LOD",
+          "LatheGeometry",
+          "Layers",
+          "LessCompare",
+          "LessDepth",
+          "LessEqualCompare",
+          "LessEqualDepth",
+          "LessEqualStencilFunc",
+          "LessStencilFunc",
+          "Light",
+          "LightProbe",
+          "Line",
+          "Line3",
+          "LineBasicMaterial",
+          "LineCurve",
+          "LineCurve3",
+          "LineDashedMaterial",
+          "LineLoop",
+          "LineSegments",
+          "LinearFilter",
+          "LinearInterpolant",
+          "LinearMipMapLinearFilter",
+          "LinearMipMapNearestFilter",
+          "LinearMipmapLinearFilter",
+          "LinearMipmapNearestFilter",
+          "LinearSRGBColorSpace",
+          "LinearToneMapping",
+          "LinearTransfer",
+          "Loader",
+          "LoaderUtils",
+          "LoadingManager",
+          "LoopOnce",
+          "LoopPingPong",
+          "LoopRepeat",
+          "MOUSE",
+          "Material",
+          "MaterialBlending",
+          "MaterialLoader",
+          "MathUtils",
+          "Matrix2",
+          "Matrix3",
+          "Matrix4",
+          "MaxEquation",
+          "Mesh",
+          "MeshBasicMaterial",
+          "MeshDepthMaterial",
+          "MeshDistanceMaterial",
+          "MeshLambertMaterial",
+          "MeshMatcapMaterial",
+          "MeshNormalMaterial",
+          "MeshPhongMaterial",
+          "MeshPhysicalMaterial",
+          "MeshStandardMaterial",
+          "MeshToonMaterial",
+          "MinEquation",
+          "MirroredRepeatWrapping",
+          "MixOperation",
+          "MultiplyBlending",
+          "MultiplyOperation",
+          "NearestFilter",
+          "NearestMipMapLinearFilter",
+          "NearestMipMapNearestFilter",
+          "NearestMipmapLinearFilter",
+          "NearestMipmapNearestFilter",
+          "NeutralToneMapping",
+          "NeverCompare",
+          "NeverDepth",
+          "NeverStencilFunc",
+          "NoBlending",
+          "NoColorSpace",
+          "NoNormalPacking",
+          "NoToneMapping",
+          "NormalAnimationBlendMode",
+          "NormalBlending",
+          "NormalGAPacking",
+          "NormalRGPacking",
+          "NotEqualCompare",
+          "NotEqualDepth",
+          "NotEqualStencilFunc",
+          "NumberKeyframeTrack",
+          "Object3D",
+          "ObjectLoader",
+          "ObjectSpaceNormalMap",
+          "OctahedronGeometry",
+          "OneFactor",
+          "OneMinusConstantAlphaFactor",
+          "OneMinusConstantColorFactor",
+          "OneMinusDstAlphaFactor",
+          "OneMinusDstColorFactor",
+          "OneMinusSrcAlphaFactor",
+          "OneMinusSrcColorFactor",
+          "OrthographicCamera",
+          "PCFShadowMap",
+          "PCFSoftShadowMap",
+          "Path",
+          "PerspectiveCamera",
+          "Plane",
+          "PlaneGeometry",
+          "PlaneHelper",
+          "PointLight",
+          "PointLightHelper",
+          "Points",
+          "PointsMaterial",
+          "PolarGridHelper",
+          "PolyhedronGeometry",
+          "PositionalAudio",
+          "PropertyBinding",
+          "PropertyMixer",
+          "QuadraticBezierCurve",
+          "QuadraticBezierCurve3",
+          "Quaternion",
+          "QuaternionKeyframeTrack",
+          "QuaternionLinearInterpolant",
+          "R11_EAC_Format",
+          "RAD2DEG",
+          "RED_GREEN_RGTC2_Format",
+          "RED_RGTC1_Format",
+          "REVISION",
+          "RG11_EAC_Format",
+          "RGBADepthPacking",
+          "RGBAFormat",
+          "RGBAIntegerFormat",
+          "RGBA_ASTC_10x10_Format",
+          "RGBA_ASTC_10x5_Format",
+          "RGBA_ASTC_10x6_Format",
+          "RGBA_ASTC_10x8_Format",
+          "RGBA_ASTC_12x10_Format",
+          "RGBA_ASTC_12x12_Format",
+          "RGBA_ASTC_4x4_Format",
+          "RGBA_ASTC_5x4_Format",
+          "RGBA_ASTC_5x5_Format",
+          "RGBA_ASTC_6x5_Format",
+          "RGBA_ASTC_6x6_Format",
+          "RGBA_ASTC_8x5_Format",
+          "RGBA_ASTC_8x6_Format",
+          "RGBA_ASTC_8x8_Format",
+          "RGBA_BPTC_Format",
+          "RGBA_ETC2_EAC_Format",
+          "RGBA_PVRTC_2BPPV1_Format",
+          "RGBA_PVRTC_4BPPV1_Format",
+          "RGBA_S3TC_DXT1_Format",
+          "RGBA_S3TC_DXT3_Format",
+          "RGBA_S3TC_DXT5_Format",
+          "RGBDepthPacking",
+          "RGBFormat",
+          "RGBIntegerFormat",
+          "RGB_BPTC_SIGNED_Format",
+          "RGB_BPTC_UNSIGNED_Format",
+          "RGB_ETC1_Format",
+          "RGB_ETC2_Format",
+          "RGB_PVRTC_2BPPV1_Format",
+          "RGB_PVRTC_4BPPV1_Format",
+          "RGB_S3TC_DXT1_Format",
+          "RGDepthPacking",
+          "RGFormat",
+          "RGIntegerFormat",
+          "RawShaderMaterial",
+          "Ray",
+          "Raycaster",
+          "RectAreaLight",
+          "RedFormat",
+          "RedIntegerFormat",
+          "ReinhardToneMapping",
+          "RenderTarget",
+          "RenderTarget3D",
+          "RepeatWrapping",
+          "ReplaceStencilOp",
+          "ReverseSubtractEquation",
+          "ReversedDepthFuncs",
+          "RingGeometry",
+          "SIGNED_R11_EAC_Format",
+          "SIGNED_RED_GREEN_RGTC2_Format",
+          "SIGNED_RED_RGTC1_Format",
+          "SIGNED_RG11_EAC_Format",
+          "SRGBColorSpace",
+          "SRGBTransfer",
+          "Scene",
+          "ShaderMaterial",
+          "ShadowMaterial",
+          "Shape",
+          "ShapeGeometry",
+          "ShapePath",
+          "ShapeUtils",
+          "ShortType",
+          "Skeleton",
+          "SkeletonHelper",
+          "SkinnedMesh",
+          "Source",
+          "Sphere",
+          "SphereGeometry",
+          "Spherical",
+          "SphericalHarmonics3",
+          "SplineCurve",
+          "SpotLight",
+          "SpotLightHelper",
+          "Sprite",
+          "SpriteMaterial",
+          "SrcAlphaFactor",
+          "SrcAlphaSaturateFactor",
+          "SrcColorFactor",
+          "StaticCopyUsage",
+          "StaticDrawUsage",
+          "StaticReadUsage",
+          "StereoCamera",
+          "StreamCopyUsage",
+          "StreamDrawUsage",
+          "StreamReadUsage",
+          "StringKeyframeTrack",
+          "SubtractEquation",
+          "SubtractiveBlending",
+          "TOUCH",
+          "TangentSpaceNormalMap",
+          "TetrahedronGeometry",
+          "Texture",
+          "TextureLoader",
+          "TextureUtils",
+          "Timer",
           "TimestampQuery",
           "TorusGeometry",
           "TorusKnotGeometry",
@@ -399,30 +831,12 @@
           "Uint32BufferAttribute",
           "Uint8BufferAttribute",
           "Uint8ClampedBufferAttribute",
-          "Uniform",
-          "UniformsGroup",
-          "UniformsLib",
-          "UniformsUtils",
-          "UnsignedByteType",
-          "UnsignedInt248Type",
-          "UnsignedInt5999Type",
-          "UnsignedIntType",
-          "UnsignedShort4444Type",
-          "UnsignedShort5551Type",
-          "UnsignedShortType",
-          "VSMShadowMap",
-          "Vector2",
-          "Vector3",
-          "Vector4"
+          "Uniform"
         ],
-        "total": 419,
+        "total": 444,
         "default": null,
-        "check": {
-          "ok": true,
-          "result": "r178"
-        },
         "ok": true,
-        "ms": 1824
+        "ms": 851
       },
       "lumamesh": {
         "path": "/r/sat/25483050765715/at/-1/content",
@@ -459,7 +873,7 @@
           "result": "0.4.0"
         },
         "ok": true,
-        "ms": 790
+        "ms": 433
       },
       "bitmap-sdk": {
         "path": "/r/sat/25483050779204/at/-1/content",
@@ -565,7 +979,7 @@
           }
         },
         "ok": true,
-        "ms": 18895
+        "ms": 1766
       },
       "oodinals-nexus-loader": {
         "path": "/r/sat/534764996708771/at/-1/content",
@@ -596,7 +1010,7 @@
           ]
         },
         "ok": true,
-        "ms": 4294
+        "ms": 3713
       },
       "nexus-wallet": {
         "path": "/r/sat/534764996703784/at/-1/content",
@@ -779,7 +1193,7 @@
           ]
         },
         "ok": true,
-        "ms": 3290
+        "ms": 1810
       },
       "0ns": {
         "path": "/r/sat/1198483337746674/at/-1/content",
@@ -854,7 +1268,7 @@
           ]
         },
         "ok": true,
-        "ms": 935
+        "ms": 567
       },
       "0ns-search": {
         "path": "/r/sat/1198483337746674/at/-1/content",
@@ -929,7 +1343,7 @@
           ]
         },
         "ok": true,
-        "ms": 1005
+        "ms": 275
       },
       "0ns-app": {
         "path": "/r/sat/1198483337911643/at/-1/content",
@@ -939,7 +1353,7 @@
         "source": "ord",
         "bytes": 252885,
         "ok": true,
-        "ms": 666
+        "ms": 564
       },
       "bitmap-mondrian": {
         "path": "/content/55551557695dd82a2bda5ec3497684ec7cbb2cc1752ff5101accff1648666c3ai0",
@@ -963,7 +1377,7 @@
         "total": 8,
         "default": null,
         "ok": true,
-        "ms": 4852
+        "ms": 5105
       },
       "block-parser": {
         "path": "/content/bbbb2172ebca174579884df1ad7487196c39e860b3aacdf4e052a33bf5ec31fai0",
@@ -1007,7 +1421,7 @@
         "total": 28,
         "default": null,
         "ok": true,
-        "ms": 276
+        "ms": 388
       },
       "bitmap-oci": {
         "path": "/content/840bc0df4ffc5a7ccedbee35e97506c9577160e233982e627d0045d06366e362i0",
@@ -1027,7 +1441,7 @@
         "total": 4,
         "default": null,
         "ok": true,
-        "ms": 150
+        "ms": 215
       },
       "bitmap-oci-legacy": {
         "path": "/content/942b5886158d57fc70cb8fb7d9bd4d37aa95b8b145be1a351326336b087262dbi0",
@@ -1048,7 +1462,7 @@
         "total": 5,
         "default": null,
         "ok": true,
-        "ms": 161
+        "ms": 250
       },
       "gltf-draco": {
         "path": "/content/d3d336842ef829556f1c76f12e6ed13e272fe0274f29bd1dfc46e2112304d3ffi0",
@@ -1077,18 +1491,7 @@
           }
         },
         "ok": true,
-        "ms": 530
-      },
-      "gltf-loader": {
-        "path": "/content/614855c7c7541594c846a96a81db7bcedaff2831711e3b89670aba4c2fefb404i0",
-        "kind": "script",
-        "status": 200,
-        "type": "text/javascript; charset=utf-8",
-        "source": "cache",
-        "bytes": 43618,
-        "globals": [],
-        "ok": true,
-        "ms": 60
+        "ms": 767
       },
       "three-mesh-bvh": {
         "path": "/content/bbbb0f4fe22c4b8c0161503126ad6fb1471d7d0ccd2938a6c2bf8a8d7334f3aei0",
@@ -1143,7 +1546,7 @@
           }
         },
         "ok": true,
-        "ms": 324
+        "ms": 1531
       },
       "buffer-geometry-utils": {
         "path": "/content/3d3dc321b6541bcb8ca0b3066697b6df55b36b1dcbf19dcde8a53650bebca125i0",
@@ -1181,7 +1584,7 @@
           }
         },
         "ok": true,
-        "ms": 227
+        "ms": 394
       },
       "three-vrm": {
         "path": "/content/fadedcce9d4515191d430a8b787d18062e2b98fc26b799abcbb7dfbe6ffa9addi0",
@@ -1260,7 +1663,7 @@
           }
         },
         "ok": true,
-        "ms": 462
+        "ms": 591
       },
       "fbx-loader": {
         "path": "/content/fbfb77e097b40904461dde6d03b419b81c29427695b6148dbe3b7caf2dc718e6i0",
@@ -1285,7 +1688,7 @@
           "result": "constructed"
         },
         "ok": true,
-        "ms": 486
+        "ms": 2600
       },
       "camera-controls": {
         "path": "/content/036f12ea42d0fd664948e952b61f4c2f0d04e5672e7a7b3e2c33ac2544b6b1a7i0",
@@ -1307,7 +1710,7 @@
           "result": "updated"
         },
         "ok": true,
-        "ms": 307
+        "ms": 293
       },
       "shader-noise": {
         "path": "/content/f4207b8dd437c7ae421756397d1b5022a0caa6b7b4908cb0f174587d0da69625i0",
@@ -1328,7 +1731,7 @@
         "total": 5,
         "default": null,
         "ok": true,
-        "ms": 207
+        "ms": 242
       },
       "tone": {
         "path": "/content/04813d7748d918bd8a3069cb1823ebc9586f0ce16cd6a97a784581ec38d13062i0",
@@ -1341,7 +1744,7 @@
           "Tone"
         ],
         "ok": true,
-        "ms": 279
+        "ms": 274
       },
       "scure-btc-signer": {
         "path": "/content/39990020855d5bd14b35f8ada3c6059e0b008f6ebb673a883c1e4891b5368c74i0",
@@ -1354,7 +1757,7 @@
           "scureBtcSigner"
         ],
         "ok": true,
-        "ms": 63
+        "ms": 61
       },
       "ordjs": {
         "path": "/content/4123e324aa3508ae7021a43a1dfc2d9d83fc35029d092877c57234f729068526i0",
@@ -1369,7 +1772,7 @@
         "total": 0,
         "default": null,
         "ok": true,
-        "ms": 182
+        "ms": 204
       },
       "fflate": {
         "path": "/content/f815bd5c566c6e46de5cdb6ccb3a7043c63deeba61f4234baea84b602b0d4440i0",
@@ -1444,7 +1847,7 @@
           }
         },
         "ok": true,
-        "ms": 244
+        "ms": 247
       },
       "cbor-x": {
         "path": "/content/077fbf9e2d8c405e5f276220ed83c029eb86ecc1bd22a60a63a43eb925f28636i0",
@@ -1484,7 +1887,7 @@
         "total": 20,
         "default": null,
         "ok": true,
-        "ms": 667
+        "ms": 595
       },
       "phaser": {
         "path": "/content/0d1a04b71975ec948b36cf3ccdff415fca851b9c17144413997395f5ea166e42i0",
@@ -1497,7 +1900,7 @@
           "Phaser"
         ],
         "ok": true,
-        "ms": 169
+        "ms": 174
       },
       "rapier-r3f-wrapper": {
         "path": "/content/e6b332455b342f600e887ee6b218e71c349e77aaff8cdf8c5704c5aca2f9a032i0",
@@ -1507,7 +1910,7 @@
         "source": "ord",
         "bytes": 514,
         "ok": true,
-        "ms": 204
+        "ms": 262
       },
       "rapier-wasm": {
         "path": "/content/e97c8a04520b72d64020a84afd868e7960b8fb1a9ea124d3d9e0d452469d5313i0",
@@ -1517,7 +1920,7 @@
         "source": "ord",
         "bytes": 511,
         "ok": true,
-        "ms": 241
+        "ms": 234
       },
       "rapier-compat-js": {
         "path": "/content/0dbc9ea9f87f52fe9077c900439784f7b44362d3a63d338a97c4195d689a6fc5i0",
@@ -1527,7 +1930,7 @@
         "source": "ord",
         "bytes": 517,
         "ok": true,
-        "ms": 340
+        "ms": 244
       },
       "brotli-decode": {
         "path": "/content/b1d16a7a1ada08b5c7f51837478f578c0abd0973809c439228f28ccd5c38e44ai0",
@@ -1537,7 +1940,7 @@
         "source": "cache",
         "bytes": 149889,
         "ok": true,
-        "ms": 51
+        "ms": 49
       },
       "use-collider": {
         "path": "/content/a2fc9311fabf1243566aaeb4f1c7bcc62b72849b82fd358ed2cc00a61a582c7di0",
@@ -1561,7 +1964,7 @@
         "total": 4,
         "default": null,
         "ok": true,
-        "ms": 245
+        "ms": 235
       },
       "three-vrm-animation": {
         "path": "/content/aaaa206e1e9e60c954779e4410b5c429cac4ec85ae49317c735b6a8a3cb56512i0",
@@ -1590,7 +1993,7 @@
           "result": "registered"
         },
         "ok": true,
-        "ms": 323
+        "ms": 318
       },
       "tooloud": {
         "path": "/content/2222a03a58f7c28eb988de0ecae76d1aaee07203a0dbe1e0a7ab0b1bd8883caai0",
@@ -1619,7 +2022,7 @@
           }
         },
         "ok": true,
-        "ms": 192
+        "ms": 155
       },
       "webgl-memory": {
         "path": "/content/4321e00c0ea745ac6d8c3a381aca9c2057a7c0dbbe60eda99f2a36e439b3fc53i0",
@@ -1634,7 +2037,7 @@
         "total": 0,
         "default": null,
         "ok": true,
-        "ms": 263
+        "ms": 311
       },
       "dynamic-importmap": {
         "path": "/content/3a58f5fde72d5745b282ba360c2241789786d3ed1f799887957dd5bb1fdd1b43i2",
@@ -1653,7 +2056,7 @@
         "total": 3,
         "default": null,
         "ok": true,
-        "ms": 224
+        "ms": 213
       },
       "recursive-library": {
         "path": "/content/89fbbeca30c87535f9db283da584006c90076f220dbf410a01985a1840e0ea0ci0",
@@ -1687,7 +2090,7 @@
         "total": 13,
         "default": null,
         "ok": true,
-        "ms": 795
+        "ms": 707
       },
       "open-ordinal-api": {
         "path": "/content/5822753706244b473956befee6e1189a9f60e000eb088e62bb26db50bfc90883i0",
@@ -1775,7 +2178,7 @@
         "total": 72,
         "default": null,
         "ok": true,
-        "ms": 371
+        "ms": 260
       },
       "font-press-start-2p": {
         "path": "/content/ef7dde1af2d860f635d6e6bf59374a6dbdf000d70c2b906955bd7eae088df9f2i0",
@@ -1785,7 +2188,7 @@
         "source": "cache",
         "bytes": 116008,
         "ok": true,
-        "ms": 66
+        "ms": 37
       },
       "font-pixelmix": {
         "path": "/content/74d8b14b61735bb0d738108ea9a9530406ffcbdd4b65a4206e0cfbc1ac1500e7i0",
@@ -1795,7 +2198,7 @@
         "source": "cache",
         "bytes": 22184,
         "ok": true,
-        "ms": 41
+        "ms": 75
       },
       "matter": {
         "path": "/content/9d567e6ef8bd6b13458cc67cc5e8339395a4433e45db4554ff83c88a5df8bae2i0",
@@ -1808,7 +2211,7 @@
           "Matter"
         ],
         "ok": true,
-        "ms": 41
+        "ms": 38
       },
       "gsap": {
         "path": "/content/6577ec768235a2a911e91a115b964618581bde91d99bc58f5c7390fdfb155ae6i0",
@@ -1850,7 +2253,7 @@
           "gsapVersions"
         ],
         "ok": true,
-        "ms": 48
+        "ms": 52
       },
       "anime": {
         "path": "/content/23ad98a190933e5c238b57e05814acc154d55928edf02d298cc82f4fac0313fei0",
@@ -1863,7 +2266,7 @@
           "anime"
         ],
         "ok": true,
-        "ms": 39
+        "ms": 49
       },
       "p5": {
         "path": "/content/bed725759768159b0868fe0e6c9cd26a4c437f9e0903f70893edad280e35d843i0",
@@ -1877,7 +2280,1344 @@
           "p5"
         ],
         "ok": true,
-        "ms": 115
+        "ms": 129
+      },
+      "three/webgpu": {
+        "path": "/content/767ceb2e5693efa670f316e377111f818791c0198379a2c364cb437192c329cai0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 667728,
+        "imports": [],
+        "urlImports": [],
+        "exports": [
+          "ACESFilmicToneMapping",
+          "AONode",
+          "AddEquation",
+          "AddOperation",
+          "AdditiveAnimationBlendMode",
+          "AdditiveBlending",
+          "AgXToneMapping",
+          "AlphaFormat",
+          "AlwaysCompare",
+          "AlwaysDepth",
+          "AlwaysStencilFunc",
+          "AmbientLight",
+          "AmbientLightNode",
+          "AnalyticLightNode",
+          "AnimationAction",
+          "AnimationClip",
+          "AnimationLoader",
+          "AnimationMixer",
+          "AnimationObjectGroup",
+          "AnimationUtils",
+          "ArcCurve",
+          "ArrayCamera",
+          "ArrayElementNode",
+          "ArrayNode",
+          "ArrowHelper",
+          "AssignNode",
+          "AtomicFunctionNode",
+          "AttachedBindMode",
+          "AttributeNode",
+          "Audio",
+          "AudioAnalyser",
+          "AudioContext",
+          "AudioListener",
+          "AudioLoader",
+          "AxesHelper",
+          "BackSide",
+          "Backend",
+          "BarrierNode",
+          "BasicDepthPacking",
+          "BasicEnvironmentNode",
+          "BasicLightMapNode",
+          "BasicNodeLibrary",
+          "BasicShadowMap",
+          "BatchedMesh",
+          "BezierInterpolant",
+          "BitcastNode",
+          "BitcountNode",
+          "BlendMode",
+          "Bone",
+          "BooleanKeyframeTrack",
+          "Box2",
+          "Box3",
+          "Box3Helper",
+          "BoxGeometry",
+          "BoxHelper",
+          "BufferAttribute",
+          "BufferAttributeNode",
+          "BufferGeometry",
+          "BufferGeometryLoader",
+          "BufferNode",
+          "BuiltinNode",
+          "BumpMapNode",
+          "BundleGroup",
+          "BypassNode",
+          "ByteType",
+          "Cache",
+          "Camera",
+          "CameraHelper",
+          "CanvasTarget",
+          "CanvasTexture",
+          "CapsuleGeometry",
+          "CatmullRomCurve3",
+          "CineonToneMapping",
+          "CircleGeometry",
+          "ClampToEdgeWrapping",
+          "ClippingGroup",
+          "ClippingNode",
+          "Clock",
+          "CodeNode",
+          "Color",
+          "ColorKeyframeTrack",
+          "ColorManagement",
+          "ColorSpaceNode",
+          "Compatibility",
+          "CompressedArrayTexture",
+          "CompressedCubeTexture",
+          "CompressedTexture",
+          "CompressedTextureLoader",
+          "ComputeBuiltinNode",
+          "ComputeNode",
+          "ConditionalNode",
+          "ConeGeometry",
+          "ConstNode",
+          "ConstantAlphaFactor",
+          "ConstantColorFactor",
+          "ContextNode",
+          "Controls",
+          "ConvertNode",
+          "CubeCamera",
+          "CubeDepthTexture",
+          "CubeMapNode",
+          "CubeReflectionMapping",
+          "CubeRefractionMapping",
+          "CubeRenderTarget",
+          "CubeTexture",
+          "CubeTextureLoader",
+          "CubeTextureNode",
+          "CubeUVReflectionMapping",
+          "CubicBezierCurve",
+          "CubicBezierCurve3",
+          "CubicInterpolant",
+          "CullFaceBack",
+          "CullFaceFront",
+          "CullFaceFrontBack",
+          "CullFaceNone",
+          "Curve",
+          "CurvePath",
+          "CustomBlending",
+          "CustomToneMapping",
+          "CylinderGeometry",
+          "Cylindrical",
+          "Data3DTexture",
+          "DataArrayTexture",
+          "DataTexture",
+          "DataTextureLoader",
+          "DataUtils",
+          "DebugNode",
+          "DecrementStencilOp",
+          "DecrementWrapStencilOp",
+          "DefaultLoadingManager",
+          "DepthFormat",
+          "DepthStencilFormat",
+          "DepthTexture",
+          "DetachedBindMode",
+          "DirectionalLight",
+          "DirectionalLightHelper",
+          "DirectionalLightNode",
+          "DiscreteInterpolant",
+          "DodecahedronGeometry",
+          "DoubleSide",
+          "DstAlphaFactor",
+          "DstColorFactor",
+          "DynamicCopyUsage",
+          "DynamicDrawUsage",
+          "DynamicReadUsage",
+          "EdgesGeometry",
+          "EllipseCurve",
+          "EnvironmentNode",
+          "EqualCompare",
+          "EqualDepth",
+          "EqualStencilFunc",
+          "EquirectangularReflectionMapping",
+          "EquirectangularRefractionMapping",
+          "Euler",
+          "EventDispatcher",
+          "EventNode",
+          "ExpressionNode",
+          "ExternalTexture",
+          "ExtrudeGeometry",
+          "FileLoader",
+          "FlipNode",
+          "Float16BufferAttribute",
+          "Float32BufferAttribute",
+          "FloatType",
+          "Fog",
+          "FogExp2",
+          "FramebufferTexture",
+          "FrontFacingNode",
+          "FrontSide",
+          "Frustum",
+          "FrustumArray",
+          "FunctionCallNode",
+          "FunctionNode",
+          "FunctionOverloadingNode",
+          "GLBufferAttribute",
+          "GLSL1",
+          "GLSL3",
+          "GLSLNodeBuilder",
+          "GLSLNodeParser",
+          "GreaterCompare",
+          "GreaterDepth",
+          "GreaterEqualCompare",
+          "GreaterEqualDepth",
+          "GreaterEqualStencilFunc",
+          "GreaterStencilFunc",
+          "GridHelper",
+          "Group",
+          "HTMLTexture",
+          "HalfFloatType",
+          "HemisphereLight",
+          "HemisphereLightHelper",
+          "HemisphereLightNode",
+          "IESSpotLight",
+          "IESSpotLightNode",
+          "IcosahedronGeometry",
+          "ImageBitmapLoader",
+          "ImageLoader",
+          "ImageUtils",
+          "IncrementStencilOp",
+          "IncrementWrapStencilOp",
+          "IndexNode",
+          "IndirectStorageBufferAttribute",
+          "InputNode",
+          "InspectorBase",
+          "InspectorNode",
+          "InstancedBufferAttribute",
+          "InstancedBufferGeometry",
+          "InstancedInterleavedBuffer",
+          "InstancedMesh",
+          "Int16BufferAttribute",
+          "Int32BufferAttribute",
+          "Int8BufferAttribute",
+          "IntType",
+          "InterleavedBuffer",
+          "InterleavedBufferAttribute",
+          "Interpolant",
+          "InterpolateBezier",
+          "InterpolateDiscrete",
+          "InterpolateLinear",
+          "InterpolateSmooth",
+          "InterpolationSamplingMode",
+          "InterpolationSamplingType",
+          "InvertStencilOp",
+          "IrradianceNode",
+          "IsolateNode",
+          "JoinNode",
+          "KeepStencilOp",
+          "KeyframeTrack",
+          "LOD",
+          "LatheGeometry",
+          "Layers",
+          "LessCompare",
+          "LessDepth",
+          "LessEqualCompare",
+          "LessEqualDepth",
+          "LessEqualStencilFunc",
+          "LessStencilFunc",
+          "Light",
+          "LightProbe",
+          "LightProbeNode",
+          "Lighting",
+          "LightingContextNode",
+          "LightingModel",
+          "LightingNode",
+          "LightsNode",
+          "Line",
+          "Line2NodeMaterial",
+          "Line3",
+          "LineBasicMaterial",
+          "LineBasicNodeMaterial",
+          "LineCurve",
+          "LineCurve3",
+          "LineDashedMaterial",
+          "LineDashedNodeMaterial",
+          "LineLoop",
+          "LineSegments",
+          "LinearFilter",
+          "LinearInterpolant",
+          "LinearMipMapLinearFilter",
+          "LinearMipMapNearestFilter",
+          "LinearMipmapLinearFilter",
+          "LinearMipmapNearestFilter",
+          "LinearSRGBColorSpace",
+          "LinearToneMapping",
+          "LinearTransfer",
+          "Loader",
+          "LoaderUtils",
+          "LoadingManager",
+          "LoopNode",
+          "LoopOnce",
+          "LoopPingPong",
+          "LoopRepeat",
+          "MOUSE",
+          "MRTNode",
+          "Material",
+          "MaterialBlending",
+          "MaterialLoader",
+          "MaterialNode",
+          "MaterialReferenceNode",
+          "MathNode",
+          "MathUtils",
+          "Matrix2",
+          "Matrix3",
+          "Matrix4",
+          "MaxEquation",
+          "MaxMipLevelNode",
+          "MemberNode",
+          "Mesh",
+          "MeshBasicMaterial",
+          "MeshBasicNodeMaterial",
+          "MeshDepthMaterial",
+          "MeshDistanceMaterial",
+          "MeshLambertMaterial",
+          "MeshLambertNodeMaterial",
+          "MeshMatcapMaterial",
+          "MeshMatcapNodeMaterial",
+          "MeshNormalMaterial",
+          "MeshNormalNodeMaterial",
+          "MeshPhongMaterial",
+          "MeshPhongNodeMaterial",
+          "MeshPhysicalMaterial",
+          "MeshPhysicalNodeMaterial",
+          "MeshSSSNodeMaterial",
+          "MeshStandardMaterial",
+          "MeshStandardNodeMaterial",
+          "MeshToonMaterial",
+          "MeshToonNodeMaterial",
+          "MinEquation",
+          "MirroredRepeatWrapping",
+          "MixOperation",
+          "ModelNode",
+          "MultiplyBlending",
+          "MultiplyOperation",
+          "NearestFilter",
+          "NearestMipMapLinearFilter",
+          "NearestMipMapNearestFilter",
+          "NearestMipmapLinearFilter",
+          "NearestMipmapNearestFilter",
+          "NeutralToneMapping",
+          "NeverCompare",
+          "NeverDepth",
+          "NeverStencilFunc",
+          "NoBlending",
+          "NoColorSpace",
+          "NoNormalPacking",
+          "NoToneMapping",
+          "Node",
+          "NodeAccess",
+          "NodeAttribute",
+          "NodeBuilder",
+          "NodeCache",
+          "NodeCode",
+          "NodeError",
+          "NodeFrame",
+          "NodeFunctionInput",
+          "NodeLoader",
+          "NodeMaterial",
+          "NodeMaterialLoader",
+          "NodeMaterialObserver",
+          "NodeObjectLoader",
+          "NodeShaderStage",
+          "NodeType",
+          "NodeUniform",
+          "NodeUpdateType",
+          "NodeUtils",
+          "NodeVar",
+          "NodeVarying",
+          "NormalAnimationBlendMode",
+          "NormalBlending",
+          "NormalGAPacking",
+          "NormalMapNode",
+          "NormalRGPacking",
+          "NotEqualCompare",
+          "NotEqualDepth",
+          "NotEqualStencilFunc",
+          "NumberKeyframeTrack",
+          "Object3D",
+          "Object3DNode",
+          "ObjectLoader",
+          "ObjectSpaceNormalMap",
+          "OctahedronGeometry",
+          "OneFactor",
+          "OneMinusConstantAlphaFactor",
+          "OneMinusConstantColorFactor",
+          "OneMinusDstAlphaFactor",
+          "OneMinusDstColorFactor",
+          "OneMinusSrcAlphaFactor",
+          "OneMinusSrcColorFactor",
+          "OperatorNode",
+          "OrthographicCamera",
+          "OutputStructNode",
+          "OverrideContextNode",
+          "PCFShadowMap",
+          "PCFSoftShadowMap",
+          "PMREMGenerator",
+          "PMREMNode",
+          "PackFloatNode",
+          "ParameterNode",
+          "PassNode",
+          "Path",
+          "PerspectiveCamera",
+          "PhongLightingModel",
+          "PhysicalLightingModel",
+          "Plane",
+          "PlaneGeometry",
+          "PlaneHelper",
+          "PointLight",
+          "PointLightHelper",
+          "PointLightNode",
+          "PointShadowNode",
+          "PointUVNode",
+          "Points",
+          "PointsMaterial",
+          "PointsNodeMaterial",
+          "PolarGridHelper",
+          "PolyhedronGeometry",
+          "PositionalAudio",
+          "PostProcessing",
+          "ProjectorLight",
+          "ProjectorLightNode"
+        ],
+        "total": 629,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": {
+            "revision": "185",
+            "backend": "webgl2"
+          }
+        },
+        "ok": true,
+        "ms": 1463
+      },
+      "three/tsl": {
+        "path": "/content/cb95c951bff19b6ed9e166844a59d97336dfe8ba35ea65f77a8aa67a4434bd35i0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 23676,
+        "imports": [
+          "three/webgpu"
+        ],
+        "urlImports": [],
+        "exports": [
+          "BRDF_GGX",
+          "BRDF_Lambert",
+          "BasicPointShadowFilter",
+          "BasicShadowFilter",
+          "Break",
+          "Const",
+          "Continue",
+          "DFGLUT",
+          "D_GGX",
+          "Discard",
+          "EPSILON",
+          "F_Schlick",
+          "Fn",
+          "HALF_PI",
+          "INFINITY",
+          "If",
+          "Loop",
+          "NodeAccess",
+          "NodeShaderStage",
+          "NodeType",
+          "NodeUpdateType",
+          "OnBeforeMaterialUpdate",
+          "OnBeforeObjectUpdate",
+          "OnMaterialUpdate",
+          "OnObjectUpdate",
+          "PCFShadowFilter",
+          "PCFSoftShadowFilter",
+          "PI",
+          "PI2",
+          "PointShadowFilter",
+          "Return",
+          "Schlick_to_F0",
+          "ShaderNode",
+          "Stack",
+          "Switch",
+          "TBNViewMatrix",
+          "TWO_PI",
+          "VSMShadowFilter",
+          "V_GGX_SmithCorrelated",
+          "Var",
+          "VarIntent",
+          "abs",
+          "acesFilmicToneMapping",
+          "acos",
+          "acosh",
+          "add",
+          "addMethodChaining",
+          "addNodeElement",
+          "agxToneMapping",
+          "all",
+          "alphaT",
+          "ambientOcclusion",
+          "and",
+          "anisotropy",
+          "anisotropyB",
+          "anisotropyT",
+          "any",
+          "append",
+          "array",
+          "asin",
+          "asinh",
+          "assign",
+          "atan",
+          "atanh",
+          "atomicAdd",
+          "atomicAnd",
+          "atomicFunc",
+          "atomicLoad",
+          "atomicMax",
+          "atomicMin",
+          "atomicOr",
+          "atomicStore",
+          "atomicSub",
+          "atomicXor",
+          "attenuationColor",
+          "attenuationDistance",
+          "attribute",
+          "attributeArray",
+          "backgroundBlurriness",
+          "backgroundIntensity",
+          "backgroundRotation",
+          "batch",
+          "bentNormalView",
+          "billboarding",
+          "bitAnd",
+          "bitNot",
+          "bitOr",
+          "bitXor",
+          "bitangentGeometry",
+          "bitangentLocal",
+          "bitangentView",
+          "bitangentWorld",
+          "bitcast",
+          "blendBurn",
+          "blendColor",
+          "blendDodge",
+          "blendOverlay",
+          "blendScreen",
+          "blur",
+          "bool",
+          "buffer",
+          "bufferAttribute",
+          "builtin",
+          "builtinAOContext",
+          "builtinShadowContext",
+          "bumpMap",
+          "bvec2",
+          "bvec3",
+          "bvec4",
+          "bypass",
+          "cache",
+          "call",
+          "cameraFar",
+          "cameraIndex",
+          "cameraNear",
+          "cameraNormalMatrix",
+          "cameraPosition",
+          "cameraProjectionMatrix",
+          "cameraProjectionMatrixInverse",
+          "cameraViewMatrix",
+          "cameraViewport",
+          "cameraWorldMatrix",
+          "cbrt",
+          "cdl",
+          "ceil",
+          "checker",
+          "cineonToneMapping",
+          "clamp",
+          "clearcoat",
+          "clearcoatNormalView",
+          "clearcoatRoughness",
+          "clipSpace",
+          "code",
+          "color",
+          "colorSpaceToWorking",
+          "colorToDirection",
+          "compute",
+          "computeKernel",
+          "computeSkinning",
+          "context",
+          "convert",
+          "convertColorSpace",
+          "convertToTexture",
+          "cos",
+          "cosh",
+          "countLeadingZeros",
+          "countOneBits",
+          "countTrailingZeros",
+          "cross",
+          "cubeTexture",
+          "cubeTextureBase",
+          "dFdx",
+          "dFdy",
+          "dashSize",
+          "debug",
+          "decrement",
+          "decrementBefore",
+          "defaultBuildStages",
+          "defaultShaderStages",
+          "defined",
+          "degrees",
+          "deltaTime",
+          "densityFog",
+          "densityFogFactor",
+          "depth",
+          "depthPass",
+          "determinant",
+          "difference",
+          "diffuseColor",
+          "directPointLight",
+          "directionToColor",
+          "directionToFaceDirection",
+          "dispersion",
+          "distance",
+          "div",
+          "dot",
+          "drawIndex",
+          "dynamicBufferAttribute",
+          "element",
+          "emissive",
+          "equal",
+          "equirectDirection",
+          "equirectUV",
+          "exp",
+          "exp2",
+          "exponentialHeightFogFactor",
+          "expression",
+          "faceDirection",
+          "faceForward",
+          "faceforward",
+          "float",
+          "floatBitsToInt",
+          "floatBitsToUint",
+          "floor",
+          "fog",
+          "fract",
+          "frameGroup",
+          "frameId",
+          "frontFacing",
+          "fwidth",
+          "gain",
+          "gapSize",
+          "getConstNodeType",
+          "getCurrentStack",
+          "getDirection",
+          "getDistanceAttenuation",
+          "getGeometryRoughness",
+          "getNormalFromDepth",
+          "getParallaxCorrectNormal",
+          "getRoughness",
+          "getScreenPosition",
+          "getShIrradianceAt",
+          "getShadowMaterial",
+          "getShadowRenderObjectFunction",
+          "getTextureIndex",
+          "getViewPosition",
+          "globalId",
+          "glsl",
+          "glslFn",
+          "grayscale",
+          "greaterThan",
+          "greaterThanEqual",
+          "hash",
+          "highpModelNormalViewMatrix",
+          "highpModelViewMatrix",
+          "hue",
+          "increment",
+          "incrementBefore",
+          "instance",
+          "instanceIndex",
+          "instancedArray",
+          "instancedBufferAttribute",
+          "instancedDynamicBufferAttribute",
+          "instancedMesh",
+          "int",
+          "intBitsToFloat",
+          "interleavedGradientNoise",
+          "inverse",
+          "inverseSqrt",
+          "inversesqrt",
+          "invocationLocalIndex",
+          "invocationSubgroupIndex",
+          "ior",
+          "iridescence",
+          "iridescenceIOR",
+          "iridescenceThickness",
+          "ivec2",
+          "ivec3",
+          "ivec4",
+          "js",
+          "label",
+          "length",
+          "lengthSq",
+          "lessThan",
+          "lessThanEqual",
+          "lightPosition",
+          "lightProjectionUV",
+          "lightShadowMatrix",
+          "lightTargetDirection",
+          "lightTargetPosition",
+          "lightViewPosition",
+          "lightingContext",
+          "lights",
+          "linearDepth",
+          "linearToneMapping",
+          "localId",
+          "log",
+          "log2",
+          "logarithmicDepthToViewZ",
+          "luminance",
+          "mat2",
+          "mat3",
+          "mat4",
+          "matcapUV",
+          "materialAO",
+          "materialAlphaTest",
+          "materialAnisotropy",
+          "materialAnisotropyVector",
+          "materialAttenuationColor",
+          "materialAttenuationDistance",
+          "materialClearcoat",
+          "materialClearcoatNormal",
+          "materialClearcoatRoughness",
+          "materialColor",
+          "materialDispersion",
+          "materialEmissive",
+          "materialEnvIntensity",
+          "materialEnvRotation",
+          "materialIOR",
+          "materialIridescence",
+          "materialIridescenceIOR",
+          "materialIridescenceThickness",
+          "materialLightMap",
+          "materialLineDashOffset",
+          "materialLineDashSize",
+          "materialLineGapSize",
+          "materialLineScale",
+          "materialLineWidth",
+          "materialMetalness",
+          "materialNormal",
+          "materialOpacity",
+          "materialPointSize",
+          "materialReference",
+          "materialReflectivity",
+          "materialRefractionRatio",
+          "materialRotation",
+          "materialRoughness",
+          "materialSheen",
+          "materialSheenRoughness",
+          "materialShininess",
+          "materialSpecular",
+          "materialSpecularColor",
+          "materialSpecularIntensity",
+          "materialSpecularStrength",
+          "materialThickness",
+          "materialTransmission",
+          "max",
+          "maxMipLevel",
+          "mediumpModelViewMatrix",
+          "metalness",
+          "min",
+          "mix",
+          "mixElement",
+          "mod",
+          "modelDirection",
+          "modelNormalMatrix",
+          "modelPosition",
+          "modelRadius",
+          "modelScale",
+          "modelViewMatrix",
+          "modelViewPosition",
+          "modelViewProjection",
+          "modelWorldMatrix",
+          "modelWorldMatrixInverse",
+          "morphReference",
+          "mrt",
+          "mul",
+          "mx_aastep",
+          "mx_add",
+          "mx_atan2",
+          "mx_cell_noise_float",
+          "mx_contrast",
+          "mx_divide",
+          "mx_fractal_noise_float",
+          "mx_fractal_noise_vec2",
+          "mx_fractal_noise_vec3",
+          "mx_fractal_noise_vec4",
+          "mx_frame",
+          "mx_heighttonormal",
+          "mx_hsvtorgb",
+          "mx_ifequal",
+          "mx_ifgreater",
+          "mx_ifgreatereq",
+          "mx_invert",
+          "mx_modulo",
+          "mx_multiply",
+          "mx_noise_float",
+          "mx_noise_vec3",
+          "mx_noise_vec4",
+          "mx_place2d",
+          "mx_power",
+          "mx_ramp4",
+          "mx_ramplr",
+          "mx_ramptb",
+          "mx_rgbtohsv",
+          "mx_rotate2d",
+          "mx_rotate3d",
+          "mx_safepower",
+          "mx_separate",
+          "mx_splitlr",
+          "mx_splittb",
+          "mx_srgb_texture_to_lin_rec709",
+          "mx_subtract",
+          "mx_timer",
+          "mx_transform_uv",
+          "mx_unifiednoise2d",
+          "mx_unifiednoise3d",
+          "mx_worley_noise_float",
+          "mx_worley_noise_vec2",
+          "mx_worley_noise_vec3",
+          "negate",
+          "negateOnBackSide",
+          "neutralToneMapping",
+          "nodeArray",
+          "nodeImmutable",
+          "nodeObject",
+          "nodeObjectIntent",
+          "nodeObjects",
+          "nodeProxy",
+          "nodeProxyIntent",
+          "normalFlat",
+          "normalGeometry",
+          "normalLocal",
+          "normalMap",
+          "normalView",
+          "normalViewGeometry",
+          "normalWorld",
+          "normalWorldGeometry",
+          "normalize",
+          "not"
+        ],
+        "total": 638,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": {
+            "backend": "webgl2"
+          }
+        },
+        "ok": true,
+        "ms": 321
+      },
+      "three-addons-webgpu": {
+        "path": "/content/80717f8cbed9d45b17cc8161e4e3805a5b465264e1a678e2a9abfed861c7c36ci0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 254151,
+        "imports": [
+          "three",
+          "three/tsl",
+          "three/webgpu"
+        ],
+        "urlImports": [],
+        "exports": [
+          "GLTFLoader",
+          "HDRLoader",
+          "OrbitControls",
+          "anamorphic",
+          "bloom",
+          "computeMikkTSpaceTangents",
+          "computeMorphedAttributes",
+          "deepCloneAttribute",
+          "deinterleaveAttribute",
+          "deinterleaveGeometry",
+          "dotScreen",
+          "estimateBytesUsed",
+          "film",
+          "fxaa",
+          "gaussianBlur",
+          "interleaveAttributes",
+          "mergeAttributes",
+          "mergeGeometries",
+          "mergeGroups",
+          "mergeVertices",
+          "premultipliedGaussianBlur",
+          "rgbShift",
+          "sobel",
+          "toCreasedNormals",
+          "toTrianglesDrawMode"
+        ],
+        "total": 25,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": {
+            "vertices": 3,
+            "merged": 48,
+            "post": 8
+          }
+        },
+        "ok": true,
+        "ms": 617
+      },
+      "tsl-textures": {
+        "path": "/content/4cc323eec10931cb7f3b46df25288687af0928d0b0eba002f1b51c09cddcac52i0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 38250,
+        "imports": [
+          "three",
+          "three/tsl"
+        ],
+        "urlImports": [],
+        "exports": [
+          "TSLFn",
+          "applyEuler",
+          "brain",
+          "bricks",
+          "camouflage",
+          "caustics",
+          "caveArt",
+          "circleDecor",
+          "circles",
+          "clouds",
+          "concrete",
+          "cork",
+          "crumpledFabric",
+          "dalmatianSpots",
+          "darthMaul",
+          "dynamic",
+          "dysonSphere",
+          "entangled",
+          "fordite",
+          "gasGiant",
+          "grid",
+          "hideFallbackWarning",
+          "hsl",
+          "isolayers",
+          "isolines",
+          "karstRock",
+          "marble",
+          "matRotX",
+          "matRotY",
+          "matRotYXZ",
+          "matRotZ",
+          "matScale",
+          "matTrans",
+          "neonLights",
+          "noise",
+          "noised",
+          "normalVector",
+          "overlayPlanar",
+          "photosphere",
+          "planet",
+          "polkaDots",
+          "prepare",
+          "processedWood",
+          "protozoa",
+          "remapExp",
+          "reticularVeins",
+          "romanPaving",
+          "rotator",
+          "roughClay",
+          "runnyEggs",
+          "rust",
+          "satin",
+          "scaler",
+          "scepterHead",
+          "scream",
+          "selectPlanar",
+          "showFallbackWarning",
+          "simplexNoise",
+          "spherical",
+          "stars",
+          "staticNoise",
+          "supersphere",
+          "tigerFur",
+          "toHsl",
+          "translator",
+          "turbulentSmoke",
+          "vnoise",
+          "voronoiCells",
+          "waterDrops",
+          "watermelon",
+          "wood",
+          "zebraLines"
+        ],
+        "total": 72,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": {
+            "backend": "webgl2"
+          }
+        },
+        "ok": true,
+        "ms": 861
+      },
+      "orbit-controls": {
+        "path": "/content/1c59d4d184bfaadf33e641456d540dba14edc8d383d84634a418d75f149e1683i0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 32250,
+        "imports": [
+          "three"
+        ],
+        "urlImports": [],
+        "exports": [
+          "OrbitControls"
+        ],
+        "total": 1,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": "updated"
+        },
+        "ok": true,
+        "ms": 274
+      },
+      "transform-controls": {
+        "path": "/content/e8a6602b7d5246fae0364aba2e038ef53d9698359b6baa2769a632f0e2297e44i0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 24312,
+        "imports": [
+          "three"
+        ],
+        "urlImports": [],
+        "exports": [
+          "TransformControls",
+          "TransformControlsGizmo",
+          "TransformControlsPlane"
+        ],
+        "total": 3,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": {
+            "mode": "rotate"
+          }
+        },
+        "ok": true,
+        "ms": 248
+      },
+      "gltf-exporter": {
+        "path": "/content/9d67d0a673ab137b324c7cdf54502e4cdfe556dab2843d29a90b1e3ac61bab31i0",
+        "kind": "script",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 58661,
+        "globals": [],
+        "check": {
+          "ok": true,
+          "result": {
+            "meshes": 1,
+            "accessors": 4
+          }
+        },
+        "ok": true,
+        "ms": 118
+      },
+      "avatar-default": {
+        "path": "/content/609b4b19a41e89ee3274c4455036ff19ff0ae17426e4891bebf689997dbdca3bi0",
+        "kind": "data",
+        "status": 200,
+        "type": "model/gltf-binary",
+        "source": "cache",
+        "bytes": 95484,
+        "ok": true,
+        "ms": 69
+      },
+      "cannon": {
+        "path": "/content/8ffaf83f5cdf6ea015cee10328637ad1fe08031bec4ea6c68147f8fb0a9d7be4i0",
+        "kind": "script",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 132199,
+        "globals": [
+          "CANNON"
+        ],
+        "check": {
+          "ok": true,
+          "result": {
+            "version": "0.6.2",
+            "fellTo": 0.025
+          }
+        },
+        "ok": true,
+        "ms": 90
+      },
+      "gl-matrix": {
+        "path": "/content/142fc1e5b19190a63b5c4c5f8a4707645c48a3985badc881a7092a25f18d3ecei0",
+        "kind": "script",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 52430,
+        "globals": [
+          "glMatrix"
+        ],
+        "check": {
+          "ok": true,
+          "result": [
+            1,
+            2,
+            0
+          ]
+        },
+        "ok": true,
+        "ms": 72
+      },
+      "voronoi": {
+        "path": "/content/f65668b01545cdc9d59327214b07b710dcaebe55c8053ab59bf9eeb28bdd5aa5i0",
+        "kind": "script",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 16369,
+        "globals": [
+          "Voronoi"
+        ],
+        "check": {
+          "ok": true,
+          "result": {
+            "cells": 3,
+            "edges": 9
+          }
+        },
+        "ok": true,
+        "ms": 64
+      },
+      "seedrandom": {
+        "path": "/content/c192f63c1990ee1377d51de1f5b6820eac412aa779d717b9497806a072ea49f6i0",
+        "kind": "script",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 2730,
+        "globals": [],
+        "check": {
+          "ok": true,
+          "result": 0.874497
+        },
+        "ok": true,
+        "ms": 70
+      },
+      "nipplejs": {
+        "path": "/content/dbf730eecd11c5cdc396ca062bfdcc8672366b7bcc3a36fd74d317db543a3806i0",
+        "kind": "script",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 20155,
+        "globals": [
+          "nipplejs"
+        ],
+        "check": {
+          "ok": true,
+          "result": "created"
+        },
+        "ok": true,
+        "ms": 124
+      },
+      "lil-gui": {
+        "path": "/content/17e7d4c7e356c66e70958fae701c1107605fc4202f3c77bb67e5684a7abd3bc8i0",
+        "kind": "script",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 30075,
+        "globals": [
+          "lil"
+        ],
+        "check": {
+          "ok": true,
+          "result": "controller works"
+        },
+        "ok": true,
+        "ms": 69
+      },
+      "pako": {
+        "path": "/content/fba6f95fb1152db43304a27dce8cb8c65509eba6ab0b6958cedeb33e5f443077i0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 47663,
+        "imports": [],
+        "urlImports": [],
+        "exports": [
+          "Deflate",
+          "Inflate",
+          "constants",
+          "deflate",
+          "deflateRaw",
+          "gzip",
+          "inflate",
+          "inflateRaw",
+          "ungzip"
+        ],
+        "total": 9,
+        "default": {
+          "type": "object",
+          "keys": [
+            "Deflate",
+            "Inflate",
+            "constants",
+            "deflate",
+            "deflateRaw",
+            "gzip",
+            "inflate",
+            "inflateRaw",
+            "ungzip"
+          ]
+        },
+        "check": {
+          "ok": true,
+          "result": {
+            "from": 300,
+            "to": 30
+          }
+        },
+        "ok": true,
+        "ms": 260
+      },
+      "jszip": {
+        "path": "/content/372c5388030820daed356d25d7a1218d0b88d78a6d051d27c91d0f25ac4c3c5ei0",
+        "kind": "script",
+        "status": 200,
+        "type": "application/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 97630,
+        "globals": [
+          "JSZip",
+          "clearImmediate",
+          "setImmediate"
+        ],
+        "check": {
+          "ok": true,
+          "result": {
+            "version": "3.10.1",
+            "zipBytes": 113
+          }
+        },
+        "ok": true,
+        "ms": 126
+      },
+      "htm": {
+        "path": "/content/65035174d0dd81079dadec7e33808c8db77e0683ae5fca330ca992e3f631517fi0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 1272,
+        "imports": [],
+        "urlImports": [],
+        "exports": [],
+        "total": 0,
+        "default": {
+          "type": "function",
+          "keys": []
+        },
+        "check": {
+          "ok": true,
+          "result": {
+            "type": "a",
+            "props": {
+              "href": "/x"
+            },
+            "children": [
+              "hi"
+            ]
+          }
+        },
+        "ok": true,
+        "ms": 302
+      },
+      "tensorflow": {
+        "path": "/content/8fb33562fca70133dd167f3f9e6fc02314f947cadd067f1a9da07280e5044a3fi0",
+        "kind": "script",
+        "status": 200,
+        "type": "application/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 1469871,
+        "globals": [
+          "__core-js_shared__",
+          "_tfGlobals",
+          "_tfengine",
+          "clearImmediate",
+          "regeneratorRuntime",
+          "setImmediate",
+          "tf"
+        ],
+        "check": {
+          "ok": true,
+          "result": {
+            "version": "4.22.0",
+            "backend": "cpu"
+          }
+        },
+        "ok": true,
+        "ms": 486
+      },
+      "mit-license": {
+        "path": "/content/1d29d38edc8077746d4bbbcffb2eaccc0a4dc125bb35a754b8041f21145571b2i0",
+        "kind": "data",
+        "status": 200,
+        "type": "text/plain; charset=utf-8",
+        "source": "cache",
+        "bytes": 1115,
+        "ok": true,
+        "ms": 67
+      },
+      "webaudio-tinysynth": {
+        "path": "/content/5959277691c6b2985d264769bdd08cf34193c9f6afe0ab5287f92cb7bd2f6059i0",
+        "kind": "script",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 43217,
+        "globals": [
+          "WebAudioTinySynth"
+        ],
+        "check": {
+          "ok": true,
+          "result": {
+            "program0": "Acoustic Grand Piano"
+          }
+        },
+        "ok": true,
+        "ms": 252
       }
     },
     "r3f": {
@@ -2299,7 +4039,7 @@
           "result": "r163"
         },
         "ok": true,
-        "ms": 1309
+        "ms": 1352
       },
       "react": {
         "path": "/content/609b117277f1e9c9f27f358fe02db34e13d08915bbcea18770dc36f5f3afcbb2i0",
@@ -2391,7 +4131,7 @@
           ]
         },
         "ok": true,
-        "ms": 125
+        "ms": 218
       },
       "react-dom": {
         "path": "/content/609b117277f1e9c9f27f358fe02db34e13d08915bbcea18770dc36f5f3afcbb2i1",
@@ -2439,7 +4179,7 @@
           ]
         },
         "ok": true,
-        "ms": 507
+        "ms": 616
       },
       "react-dom/client": {
         "path": "/content/4d9308ce08bed11c028acb3d1dd964ea0e9809f51daf141ca0760e745a8070aei0",
@@ -2465,7 +4205,7 @@
           ]
         },
         "ok": true,
-        "ms": 188
+        "ms": 125
       },
       "react/jsx-runtime": {
         "path": "/content/609bad601cdafa4d4a2622bbd9f4ebfdd278b8c5ea1efeb0d468db33f871fffai1",
@@ -2493,7 +4233,7 @@
           ]
         },
         "ok": true,
-        "ms": 208
+        "ms": 122
       },
       "three-r163": {
         "path": "/content/0d013bb60fc5bf5a6c77da7371b07dc162ebc7d7f3af0ff3bd00ae5f0c546445i0",
@@ -2909,7 +4649,7 @@
         "total": 413,
         "default": null,
         "ok": true,
-        "ms": 1514
+        "ms": 1226
       },
       "@react-three/fiber": {
         "path": "/content/f1be1caad667af0ec844d1333ad4d38f2cd7cc2855404bba11ac436b53c799b6i0",
@@ -2967,7 +4707,7 @@
           }
         },
         "ok": true,
-        "ms": 663
+        "ms": 507
       },
       "@react-three/drei": {
         "path": "/content/ded46f972b0f85ea041359cd94a7878a5e902126fb34ee11dbed1c9ae4dfb1ebi0",
@@ -3118,7 +4858,7 @@
         "total": 117,
         "default": null,
         "ok": true,
-        "ms": 4703
+        "ms": 4437
       },
       "rapier": {
         "path": "/content/9674cc8902d1427f583452ae9456c2f842836e00426cfbd78c1bbd06ed1bcb29i0",
@@ -3219,7 +4959,7 @@
           }
         },
         "ok": true,
-        "ms": 4375
+        "ms": 3950
       },
       "vrm-utils": {
         "path": "/content/609b9d7e45010b9c4fe894089d7de52bf69134b39a42d073839aed5c2081f6afi0",
@@ -3247,7 +4987,7 @@
         "total": 3,
         "default": null,
         "ok": true,
-        "ms": 295
+        "ms": 187
       },
       "miniplex": {
         "path": "/content/609b6f6f16d2efb9841357a3e161cc54f46dc12c20624696e1d613f86b36dbaai0",
@@ -3267,7 +5007,7 @@
         "total": 4,
         "default": null,
         "ok": true,
-        "ms": 246
+        "ms": 175
       },
       "zustand": {
         "path": "/content/55550a215bdad836a1e8f1246137e8aa9baa760ea82e1e0aa69a41527d6c270di0",
@@ -3288,7 +5028,7 @@
         "total": 3,
         "default": null,
         "ok": true,
-        "ms": 168
+        "ms": 122
       },
       "babel-extends": {
         "path": "/content/a78ab4803a3bffd823f11d07beec6bb1acc4bf1291c14b171f407a2fdd354140i0",
@@ -3306,7 +5046,7 @@
           "keys": []
         },
         "ok": true,
-        "ms": 133
+        "ms": 92
       },
       "@use-gesture/react": {
         "path": "/content/609b66a0094944918cf2559d1abf0594a07480448e43f54cccef488332074623i0",
@@ -3332,7 +5072,7 @@
         "total": 8,
         "default": null,
         "ok": true,
-        "ms": 262
+        "ms": 187
       },
       "@react-three/postprocessing": {
         "path": "/content/effe98d082131314b11e42f59ac9337ef04593bd51f17677e4caedfcb909e325i0",
@@ -3406,7 +5146,7 @@
           "keys": []
         },
         "ok": true,
-        "ms": 1119
+        "ms": 1013
       },
       "@react-three/cannon": {
         "path": "/content/ffffc61e639cb9b9c9f83bb5d2b3048e4f04d2aa8336bf3fabab86b8d3f36e88i1",
@@ -3449,7 +5189,7 @@
         "total": 22,
         "default": null,
         "ok": true,
-        "ms": 1432
+        "ms": 1169
       },
       "@react-three/a11y": {
         "path": "/content/a11cfb88aceb35ee0e75a088d04ffb17cde8c2563dc2d6c0b7fa56eeb28cfbc9i0",
@@ -3478,7 +5218,7 @@
         "total": 8,
         "default": null,
         "ok": true,
-        "ms": 228
+        "ms": 197
       },
       "@react-three/csg": {
         "path": "/content/a11cc72f15b96f6950ce7d7c4ffef8303db6e697293a96850a289aa078b6cb74i0",
@@ -3506,7 +5246,7 @@
         "total": 8,
         "default": null,
         "ok": true,
-        "ms": 863
+        "ms": 798
       },
       "three-custom-shader-material": {
         "path": "/content/a11c58cd8c4c48e18cb1c1b0bc87a8be021f3e76c5afe09277e6353bc3e183dai0",
@@ -3530,7 +5270,7 @@
           ]
         },
         "ok": true,
-        "ms": 306
+        "ms": 362
       },
       "leva": {
         "path": "/content/609bad601cdafa4d4a2622bbd9f4ebfdd278b8c5ea1efeb0d468db33f871fffai2",
@@ -3561,7 +5301,7 @@
         "total": 12,
         "default": null,
         "ok": true,
-        "ms": 939
+        "ms": 802
       },
       "randomish": {
         "path": "/content/e61e018322265768010a2a88751510e9abb0591ed49e39cc3781f44716b912f0i0",
@@ -3588,7 +5328,7 @@
         "total": 11,
         "default": null,
         "ok": true,
-        "ms": 136
+        "ms": 148
       },
       "material-composer": {
         "path": "/content/ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i4",
@@ -3616,7 +5356,7 @@
         "total": 10,
         "default": null,
         "ok": true,
-        "ms": 225
+        "ms": 215
       },
       "material-composer-r3f": {
         "path": "/content/ffffc61e639cb9b9c9f83bb5d2b3048e4f04d2aa8336bf3fabab86b8d3f36e88i0",
@@ -3654,7 +5394,7 @@
         "total": 15,
         "default": null,
         "ok": true,
-        "ms": 537
+        "ms": 538
       },
       "shader-composer": {
         "path": "/content/ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i1",
@@ -3817,7 +5557,7 @@
         "total": 145,
         "default": null,
         "ok": true,
-        "ms": 220
+        "ms": 237
       },
       "shader-composer-r3f": {
         "path": "/content/ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i2",
@@ -3841,7 +5581,7 @@
         "total": 4,
         "default": null,
         "ok": true,
-        "ms": 271
+        "ms": 253
       },
       "shader-composer-toybox": {
         "path": "/content/ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i3",
@@ -3878,7 +5618,7 @@
         "total": 19,
         "default": null,
         "ok": true,
-        "ms": 298
+        "ms": 300
       },
       "vfx-composer": {
         "path": "/content/fffff8af34fb45dfac622a385bb6846a3c206595e6cb4daa04a7a90ed02bc833i0",
@@ -3900,7 +5640,7 @@
         "total": 4,
         "default": null,
         "ok": true,
-        "ms": 250
+        "ms": 145
       },
       "vfx-composer-r3f": {
         "path": "/content/ffffa2b0d398de68409230e9f41f6dd7748a4433d4239f328a3f886874b46aa0i0",
@@ -3932,7 +5672,7 @@
         "total": 9,
         "default": null,
         "ok": true,
-        "ms": 361
+        "ms": 243
       },
       "miniplex-react": {
         "path": "/content/c0de975da1f3e39cf1cc64eec4c9806d9ae3c0a1f585a95ee152ed655e5f291ei0",
@@ -3958,7 +5698,7 @@
           "keys": []
         },
         "ok": true,
-        "ms": 201
+        "ms": 180
       },
       "@react-spring/three": {
         "path": "/content/c0de1c2494d23616f14ad5e55e9c9ac4dc91e3908e3de0ad13f4b9009ae20bcai1",
@@ -4011,7 +5751,7 @@
         "total": 33,
         "default": null,
         "ok": true,
-        "ms": 379
+        "ms": 291
       },
       "statery": {
         "path": "/content/c0de1c2494d23616f14ad5e55e9c9ac4dc91e3908e3de0ad13f4b9009ae20bcai2",
@@ -4031,7 +5771,7 @@
         "total": 2,
         "default": null,
         "ok": true,
-        "ms": 189
+        "ms": 131
       },
       "maath": {
         "path": "/content/c0de1c2494d23616f14ad5e55e9c9ac4dc91e3908e3de0ad13f4b9009ae20bcai3",
@@ -4059,7 +5799,7 @@
         "total": 10,
         "default": null,
         "ok": true,
-        "ms": 324
+        "ms": 251
       },
       "r3f-perf": {
         "path": "/content/c0de9e420433afaed5bdf59ad4f9bf84797304af067ac68c63ad509e0b927205i0",
@@ -4087,7 +5827,7 @@
         "total": 7,
         "default": null,
         "ok": true,
-        "ms": 643
+        "ms": 524
       },
       "suspend-react": {
         "path": "/content/9200c4fe863cec5cd22fe31279e18a51dea437d8d0c2856a5fe239679fb96f58i0",
@@ -4107,7 +5847,7 @@
         "total": 4,
         "default": null,
         "ok": true,
-        "ms": 230
+        "ms": 99
       },
       "simplex-noise": {
         "path": "/content/424c377edc7b1ee294114b826a1d481421ec256a20aaf8d4fa25068a9187ac10i0",
@@ -4127,7 +5867,7 @@
         "total": 4,
         "default": null,
         "ok": true,
-        "ms": 244
+        "ms": 237
       },
       "alea": {
         "path": "/content/b84e5be46252ecf755d161cc5751df86dc1aa41b03a4eb49e6a594799a93887bi0",
@@ -4147,7 +5887,7 @@
           ]
         },
         "ok": true,
-        "ms": 197
+        "ms": 112
       },
       "/v135/react-dom@18.3.1/es2022/client.js": {
         "path": "/content/4d9308ce08bed11c028acb3d1dd964ea0e9809f51daf141ca0760e745a8070aei0",
@@ -4173,15 +5913,15 @@
           ]
         },
         "ok": true,
-        "ms": 224
+        "ms": 116
       },
       "ecs": {
-        "path": "/content/eccc13097d15017a9ea7686380253d94ff8855d0cace3c21206e37650f9a5273i0",
+        "path": "/content/eccced167a28a837669318b8b3446cc7570d42fcb16f973981504a25b947fefbi0",
         "kind": "esm",
         "status": 200,
         "type": "text/javascript; charset=utf-8",
         "source": "cache",
-        "bytes": 3686,
+        "bytes": 3783,
         "imports": [
           "miniplex",
           "miniplex-react",
@@ -4191,19 +5931,21 @@
         ],
         "urlImports": [],
         "exports": [
-          "CANVAS_DEFAULTS",
           "ECS",
           "GUI",
+          "SystemHookWrapper",
           "Systems",
+          "addSystem",
           "guiStore",
+          "removeSystem",
           "systemStore",
           "useGUI",
           "useSystem"
         ],
-        "total": 8,
+        "total": 10,
         "default": null,
         "ok": true,
-        "ms": 184
+        "ms": 129
       },
       "@react-spring/web": {
         "path": "/content/c36976f076375baa6e7d778879b466baaf0b49e87af8808cff6d08239049376ei0",
@@ -4255,7 +5997,7 @@
         "total": 33,
         "default": null,
         "ok": true,
-        "ms": 280
+        "ms": 219
       },
       "boxels-shader": {
         "path": "/content/c0dec9591190449efc84e972ebc6b96e98a6ce971faa79357e0e688167934131i0",
@@ -4280,7 +6022,7 @@
         "total": 3,
         "default": null,
         "ok": true,
-        "ms": 199
+        "ms": 154
       },
       "GridFloor": {
         "path": "/content/c0ded73640f3a5094b2ebf32d18625005a00271cd42ee7fa62f6c6f61f97bbc3i0",
@@ -4301,7 +6043,7 @@
           "keys": []
         },
         "ok": true,
-        "ms": 232
+        "ms": 163
       },
       "boxelGeometry": {
         "path": "/content/c0decdd785a4cfb37a4fce01f62386dec5be5e91a27bf09d121167e473b3cc9fi0",
@@ -4331,7 +6073,7 @@
         "total": 12,
         "default": null,
         "ok": true,
-        "ms": 244
+        "ms": 382
       },
       "drei-basics": {
         "path": "/content/609b3c8bf30265688d17feedfa679a59e607d58a4acd6c9804429a3aa376c5a4i1",
@@ -4360,18 +6102,7 @@
         "total": 4,
         "default": null,
         "ok": true,
-        "ms": 941
-      },
-      "ordengine-importmap": {
-        "path": "/content/5d82695b820a676ba23cda5390249f295eacb1a97e4df20fc02eaa501bd20eedi0",
-        "kind": "script",
-        "status": 200,
-        "type": "text/javascript; charset=utf-8",
-        "source": "cache",
-        "bytes": 4360,
-        "globals": [],
-        "ok": true,
-        "ms": 50
+        "ms": 966
       },
       "tailwind": {
         "path": "/content/609b117277f1e9c9f27f358fe02db34e13d08915bbcea18770dc36f5f3afcbb2i2",
@@ -4384,7 +6115,7 @@
           "tailwind"
         ],
         "ok": true,
-        "ms": 127
+        "ms": 160
       },
       "BufferGeometryUtils": {
         "path": "/content/3d3dc321b6541bcb8ca0b3066697b6df55b36b1dcbf19dcde8a53650bebca125i0",
@@ -4415,7 +6146,7 @@
         "total": 13,
         "default": null,
         "ok": true,
-        "ms": 226
+        "ms": 235
       },
       "FBXLoader": {
         "path": "/content/fbfb77e097b40904461dde6d03b419b81c29427695b6148dbe3b7caf2dc718e6i0",
@@ -4436,7 +6167,7 @@
         "total": 1,
         "default": null,
         "ok": true,
-        "ms": 548
+        "ms": 406
       },
       "gltfAndDraco": {
         "path": "/content/d3d336842ef829556f1c76f12e6ed13e272fe0274f29bd1dfc46e2112304d3ffi0",
@@ -4459,7 +6190,7 @@
         "total": 3,
         "default": null,
         "ok": true,
-        "ms": 571
+        "ms": 535
       },
       "@pixiv/three-vrm": {
         "path": "/content/fadedcce9d4515191d430a8b787d18062e2b98fc26b799abcbb7dfbe6ffa9addi0",
@@ -4530,7 +6261,7 @@
         "total": 53,
         "default": null,
         "ok": true,
-        "ms": 442
+        "ms": 429
       },
       "@pixiv/three-vrm-animation": {
         "path": "/content/aaaa206e1e9e60c954779e4410b5c429cac4ec85ae49317c735b6a8a3cb56512i0",
@@ -4555,7 +6286,7 @@
         "total": 7,
         "default": null,
         "ok": true,
-        "ms": 221
+        "ms": 243
       },
       "recursive-endpoints": {
         "path": "/content/89fbbeca30c87535f9db283da584006c90076f220dbf410a01985a1840e0ea0ci0",
@@ -4589,7 +6320,7 @@
         "total": 13,
         "default": null,
         "ok": true,
-        "ms": 583
+        "ms": 667
       },
       "bitmapOCI": {
         "path": "/content/840bc0df4ffc5a7ccedbee35e97506c9577160e233982e627d0045d06366e362i0",
@@ -4609,7 +6340,7 @@
         "total": 4,
         "default": null,
         "ok": true,
-        "ms": 119
+        "ms": 147
       },
       "bitmon": {
         "path": "/content/55551557695dd82a2bda5ec3497684ec7cbb2cc1752ff5101accff1648666c3ai0",
@@ -4633,7 +6364,173 @@
         "total": 8,
         "default": null,
         "ok": true,
-        "ms": 4883
+        "ms": 4602
+      },
+      "troika-three-text": {
+        "path": "/content/bc8d0dc63c22808e9ae718ea96d216b00d05866b6a354b40fff4342fa068c670i0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 76278,
+        "imports": [],
+        "urlImports": [
+          "/content/00465e3ece079b0302a9329faf321c7d5eb39ccceb36e3099541db66a1ddce2ei0",
+          "/content/a80bfed20d4a9b456b336d2aad5960ed457dbe8eec8e71e60f5273fb167c01d4i0",
+          "/content/c714a9d74b605402c1995718010c412980dfae5ea9feaab3de23886c09fcdc3bi0",
+          "/content/f49fcdab4699f9a7b5c1609c40d23aa6ca3d6869ef0f1b9b4546cd9fde02e40di0"
+        ],
+        "exports": [
+          "GlyphsGeometry",
+          "Text",
+          "configureTextBuilder",
+          "createTextDerivedMaterial",
+          "dumpSDFTextures",
+          "getCaretAtPoint",
+          "getSelectionRects",
+          "preloadFont",
+          "typesetterWorkerModule"
+        ],
+        "total": 9,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": {
+            "glyphs": 5,
+            "font": "on-chain ttf"
+          }
+        },
+        "ok": true,
+        "ms": 901
+      },
+      "model-viewer": {
+        "path": "/content/d086a0994d7bdea2f8218a383a619219b5e84d2b3499c9d23cbd7b3e301c7092i0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 407132,
+        "imports": [
+          "three"
+        ],
+        "urlImports": [],
+        "exports": [
+          "CanvasTexture",
+          "FileLoader",
+          "Loader",
+          "ModelViewerElement",
+          "NearestFilter"
+        ],
+        "total": 5,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": {
+            "element": true
+          }
+        },
+        "ok": true,
+        "ms": 946
+      },
+      "world-tools-1": {
+        "path": "/content/609dacfa9f257635b4f25a6196a4cbed59701462fa27925bf7554d24bebeeeb9i0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 39567,
+        "imports": [
+          "@pixiv/three-vrm",
+          "@pixiv/three-vrm-animation",
+          "@react-spring/web",
+          "@react-three/drei",
+          "@react-three/fiber",
+          "ecs",
+          "gltfAndDraco",
+          "react",
+          "react/jsx-runtime",
+          "shaderNoiseFunctions",
+          "three",
+          "vrm-utils"
+        ],
+        "urlImports": [],
+        "exports": [
+          "QUATERNIUS_ANIMATIONS_1",
+          "QUATERNIUS_ANIMATIONS_2",
+          "QUATERNIUS_ANIMATIONS_3",
+          "RotationSpring",
+          "TestSystem2",
+          "VRM",
+          "World",
+          "WorldLoader",
+          "useBakedTexture"
+        ],
+        "total": 9,
+        "default": null,
+        "check": {
+          "ok": true,
+          "result": {
+            "animations": 27
+          }
+        },
+        "ok": true,
+        "ms": 323
+      },
+      "shaderNoiseFunctions": {
+        "path": "/content/f4207b8dd437c7ae421756397d1b5022a0caa6b7b4908cb0f174587d0da69625i0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 4553,
+        "imports": [],
+        "urlImports": [],
+        "exports": [
+          "iqnoise",
+          "isInBorder",
+          "oldShaderNoise",
+          "snoise",
+          "toLinear"
+        ],
+        "total": 5,
+        "default": null,
+        "ok": true,
+        "ms": 135
+      },
+      "useCollider": {
+        "path": "/content/a2fc9311fabf1243566aaeb4f1c7bcc62b72849b82fd358ed2cc00a61a582c7di0",
+        "kind": "esm",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 1372,
+        "imports": [
+          "@react-three/fiber",
+          "react",
+          "statery"
+        ],
+        "urlImports": [],
+        "exports": [
+          "addCollider",
+          "colliderStore",
+          "removeCollider",
+          "useCollider"
+        ],
+        "total": 4,
+        "default": null,
+        "ok": true,
+        "ms": 167
+      },
+      "ordengine-importmap": {
+        "path": "/content/c0de75106d9fab0dfe69060aac6248cfad9e4a3ad8375ce1d31b007e30ddfd5ci0",
+        "kind": "script",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8",
+        "source": "cache",
+        "bytes": 5967,
+        "globals": [],
+        "ok": true,
+        "ms": 84
       }
     }
   }

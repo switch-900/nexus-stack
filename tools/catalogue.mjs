@@ -15,6 +15,7 @@ const probed = probe.probedAt ? probe.probedAt.slice(0, 10) : 'never'
 
 const GROUPS = [
   ['core', 'Core'],
+  ['webgpu', 'WebGPU and TSL (three.js r185)'],
   ['nexus', 'Switch-900 on-chain SDKs'],
   ['bitmap', 'Bitmap data'],
   ['3d', '3D loaders and helpers'],
@@ -54,27 +55,34 @@ What each module exports is in [EXPORTS.md](EXPORTS.md).
 
 | Job | Use | How |
 |---|---|---|
-| Rendering | three.js r178, or R3F + drei on r163 | \`import * as THREE from 'three'\` |
+| Rendering | three.js r185: WebGL, or WebGPU and TSL on the same core; or R3F + drei on r163 | \`import * as THREE from 'three'\`, \`import { WebGPURenderer } from 'three/webgpu'\` |
 | Multiplayer, voice | Lumamesh 0.4 | \`joinRoom()\` / \`useRoom()\` |
 | Bitmap districts, parcels, ownership | Bitmap SDK 1.0.2 | \`loadDistrict()\`, \`bitmapInfo()\`, \`parcelInfo()\`, \`ownsBitmap()\` |
 | Chain state | built in | \`ord.*\`, \`ord.onBlock()\`, \`rng(blockhash)\` |
 | Wallets | Nexus OnchainWalletConnect (8 wallets) | \`connectWallet()\`, \`onAccount()\`, \`signMessage()\` |
 | Buying, inscribing from a game | Oodinals Nexus Loader | \`market.buy()\`, \`market.inscribe()\`, \`market.feeRates()\` |
 | Player names | 0NS | \`resolveName()\`, \`nameBelongsTo()\`, \`myNames()\` |
-| Physics 3D | Rapier 0.14 | \`loadRapier()\`; in R3F \`import { Physics, RigidBody } from 'rapier'\` |
+| Physics 3D | Rapier 0.14; cannon.js 0.6 where wasm is too heavy | \`loadRapier()\`, \`libs.cannon()\`; in R3F \`import { Physics, RigidBody } from 'rapier'\` |
 | Collision, raycast | three-mesh-bvh | \`libs.meshBvh()\` |
 | Physics 2D | matter.js 0.19 | \`libs.matter()\` |
-| Models | GLTF + Draco + Meshopt, FBX | \`loadGLTF(url)\`, \`libs.fbx()\` |
-| Avatars | three-vrm, three-vrm-animation | \`libs.vrm()\`, \`libs.vrmAnimation()\` |
-| Camera | camera-controls 2.7 | \`libs.cameraControls()\` |
+| Models | GLTF + Draco + Meshopt, FBX; GLTFExporter to save one | \`loadGLTF(url)\`, \`libs.fbx()\`, \`libs.gltfExporter()\` |
+| Avatars | three-vrm, three-vrm-animation; a default VRM; in R3F world-tools-1 (avatar component, 27 animations) | \`libs.vrm()\`, \`libs.vrmAnimation()\`, \`import url from 'ord-url:avatar-default'\` |
+| Camera | OrbitControls, camera-controls 2.7 | \`libs.orbitControls()\`, \`libs.cameraControls()\` |
+| Editor gizmo | TransformControls | \`libs.transformControls()\` |
 | Game architecture | miniplex (ECS); zustand, statery in R3F | \`libs.miniplex()\` |
-| Effects, shaders | postprocessing, composer suite, GLSL noise | \`import\` (R3F), \`libs.shaderNoise()\` |
-| Procedural | tooloud, simplex-noise, chain-seeded \`rng\` | \`libs.tooloud()\`, \`rng()\` |
-| Audio | Tone.js 15 | \`libs.tone()\` |
+| Effects, shaders | TSL post-processing and tsl-textures; postprocessing and the composer suite in R3F; GLSL noise | \`import\` by name, \`libs.shaderNoise()\` |
+| Procedural | chain-seeded \`rng\`, tooloud, simplex-noise, Voronoi | \`rng()\`, \`libs.tooloud()\`, \`libs.voronoi()\` |
+| Maths | gl-matrix 3.4; maath in R3F | \`libs.glMatrix()\` |
+| Audio | Tone.js 15; WebAudioTinySynth (General MIDI) | \`libs.tone()\`, \`libs.tinySynth()\` |
 | Tweening | GSAP 3.6, anime.js 3.2, react-spring | \`libs.gsap()\`, \`libs.anime()\` |
 | 2D games | Phaser 3.80, p5.js 2.0 | \`libs.phaser()\`, \`libs.p5()\` |
 | Transactions, PSBTs | @scure/btc-signer 1.6 | \`libs.btcSigner()\` |
-| Compression, CBOR | fflate, cbor-x | \`libs.fflate()\`, \`libs.cbor()\` |
+| Compression, CBOR | fflate, pako, JSZip, cbor-x | \`libs.fflate()\`, \`libs.pako()\`, \`libs.jszip()\`, \`libs.cbor()\` |
+| Touch stick | built in; nipplejs 0.9 | \`createInput()\`, \`libs.nipple()\` |
+| Tweak panel | lil-gui 0.20; leva in R3F | \`libs.lilGui()\` |
+| Text in 3D | troika-three-text 0.47 (R3F profile only) | set \`window.THREE\`, then \`import { Text } from 'troika-three-text'\` |
+| UI without JSX | htm 3.1 | \`libs.htm()\` |
+| Machine learning | TensorFlow.js 4.22 | \`libs.tf()\` |
 | Fonts | Press Start 2P, pixelmix | \`import url from 'ord-url:font-press-start-2p'\` |
 `
 
@@ -95,27 +103,64 @@ Facts that only showed up by loading the modules, and that the registry and runt
 
 | Finding | What the stack does about it |
 |---|---|
-| The loaders built for r163 (\`gltf-draco\`, \`three-mesh-bvh\`, \`three-vrm\`, \`three-vrm-animation\`, \`fbx-loader\`, \`buffer-geometry-utils\`, \`camera-controls\`) work unchanged on three.js r178. | They are the plain profile's loaders; each has a functional check in the probe. |
+| The loaders built for r163 (\`gltf-draco\`, \`three-mesh-bvh\`, \`three-vrm\`, \`three-vrm-animation\`, \`fbx-loader\`, \`buffer-geometry-utils\`, \`camera-controls\`) work unchanged on three.js r185. | They are the plain profile's loaders; each has a functional check in the probe. |
 | On-chain Rapier is ten inscriptions: two brotli streams cut into 100 KB parts, plus a loader module. A part is not valid content alone, and some ord front ends answer \`/content\` for it with HTTP 500. | \`loadRapier()\` reads the parts from \`/r/tx\`, as the on-chain loader does. The registry points \`rapier\` at the loader module, not at a part. |
 | The Rapier entry module also loads @react-three/rapier, so it needs React. | \`rapier\` is an R3F-profile module; plain three.js uses \`loadRapier()\`, which stops before the React layer. |
 | Nexus Core fetches from \`https://ordinals.com\` unless the page is on ordinals.com or \`window.__NEXUS_ORDINALS_ORIGIN__\` is set, which fails on every other host. | \`sdk.oodinals()\` and \`sdk.wallet()\` set it to the page's origin before loading. |
 | The 0NS SDK needs globals the Nexus Loader installs. | \`sdk.zeroNS()\` loads the loader first. |
-| \`gltf-loader\` is a classic script that needs a writable \`window.THREE\`, not an ES module. | Registered as \`script\`; \`loadGLTF()\` uses \`gltf-draco\`. |
-| The first of ordengine's two head scripts is its import map; the second is Tailwind. | Neither is loaded: the build writes its own import map. Both stay in the registry (\`ordengine-importmap\`, \`tailwind\`). |
+| ordengine publishes its import map as a classic script that adds the map to the page, and its template also loads Tailwind. | Neither is loaded: the build writes its own import map. Both are in the registry (\`ordengine-importmap\`, \`tailwind\`), and the R3F group matches the map id for id, apart from \`three\`, which the \`r3f\` profile supplies. |
 | R3F modules import each other under ordengine's names (\`gltfAndDraco\`, \`FBXLoader\`, \`BufferGeometryUtils\`, \`@pixiv/three-vrm\`...). | Those names are registry aliases, so they land in the import map when needed. |
 | A module's bare imports decide what a build's import map must keep, and dev (which maps every name) hides mistakes. | The probe reads every module's imports, following URL imports, and \`--write\` records them as \`requires\`. |
+| The three.js r185 builds (\`three.module.min.js\`, \`three.webgpu.min.js\`) import \`./three.core.min.js\`. Beside \`/content/<id>\` that is \`/content/three.core.min.js\`, which is not an inscription. | The core is registered under that URL as its name, so the import map sends the request to the core inscription, and \`requiresAlso\` keeps the entry in every build that imports three. So a plain build always carries an import map and needs a browser that has them (Chrome 89, Firefox 108, Safari 16.4, or later). |
+| The WebGL and WebGPU builds of r185 share that one core, and the loaders built for r163 pass their checks on it. | r185 is the plain profile's \`three\`, so \`three\`, \`three/webgpu\`, \`three/tsl\` and the addons meet one three.js, and \`createEngine({ renderer })\` takes a \`WebGPURenderer\`. In the R3F profile the WebGPU modules would bring a second three.js: do not use them there. |
+| The four r185 inscriptions (core, WebGL, WebGPU, TSL) are byte for byte the files of \`three@0.185.0\` on npm: their sha256 was compared on 2026-11-27. | They can be the default without trusting whoever inscribed them, and the npm package of the same version is the offline stand-in. |
+| In a browser without WebGPU, \`WebGPURenderer\` runs on its WebGL 2 backend. | The probe's WebGPU checks ran on that backend (headless Chrome, software GL). They show the modules link and draw a frame, not that the WebGPU path itself works. |
+| \`troika-three-text\` 0.47.2 and \`model-viewer\` 3.5.0 only work where \`three\` is r163: troika throws on r185, and model-viewer imports a name three.js has since dropped. troika also reads a global \`THREE\`. | Both are in the R3F group. Set \`window.THREE\` before importing troika, and give it an on-chain font (its default comes from a CDN). |
+| \`gltf-exporter\` is from the old \`examples/js\` and assigns \`THREE.GLTFExporter\`; a module namespace cannot be assigned to. | \`libs.gltfExporter()\` gives \`window.THREE\` a writable copy of three.js first. It exports a mesh correctly on r185. |
+| \`world-tools-1\` imports \`SystemHookWrapper\` from \`ecs\`, which only the \`ecs\` module of import map v3 exports. | \`ecs\` is the v3 module. |
+
+## On chain, looked at, and left out
+
+Fetched and read on 2026-11-27. None of these is in the registry; the reason is beside each.
+
+| Inscription | What it is | Why it is not registered |
+|---|---|---|
+| \`a4a6f992...fe83i0\`, core \`35aee699...90f5i0\` | three.js r178 (Wizards of Ord Elements) | Older than the registered r185. It imports its core by id, so it is the one to reach for if a game must run in a browser without import maps (Safari before 16.4). |
+| \`614855c7...b404i0\` | GLTFLoader as a classic script | From the old \`examples/js\`; it needs a writable \`window.THREE\`. \`gltf-draco\` is an ES module and also handles Draco and Meshopt. |
+| \`5d82695b...0eedi0\` | ordengine import map v1.01 | Every name in it is in v3 (\`ordengine-importmap\`) with the same id, and v3 has 16 more. |
+| \`eccc1309...5273i0\` | the earlier \`ecs\` module | Lacks \`SystemHookWrapper\`, which \`world-tools-1\` imports. It also exported \`CANVAS_DEFAULTS\`, which the registered one does not. |
+| \`ce1f29db...af0fi0\` | bitcoinjs-lib, "minified for inscription" | Broken: the bundle never returns its exports, so the \`bitcoin\` global it declares is \`undefined\`. Use \`scure-btc-signer\`. |
+| \`c8c774e3...96fai0\` | three-to-cannon 5.0.2 | Imports \`/npm/cannon-es@0.20.0/+esm\` and \`/npm/three@0.168.0/+esm\`: jsDelivr paths that do not exist on an ord server. |
+| \`3941f45a...76dbi0\` | GLTFLoader as an ES module | Imports three.js from the OnChainMonkey inscription, which is an HTML page. \`gltf-draco\` is the loader to use. |
+| \`8093d73d...cd57i0\` | listed as "noble" | One project's signature check: it fetches that project's config inscription and exports a single \`verify\`. The noble code inside is not exported. |
+| \`e2b52d6d...f492i0\` | Trystero | Finds peers through WebSocket trackers, which an inscription cannot open. Lumamesh is the mesh that works on chain. |
+| \`cfe04726...5c7ai1\` | "Rapier runtime loader" | Also loads @react-three/rapier, so it needs React, and it reads its parts by sat. \`loadRapier()\` already loads Rapier without React. |
+| \`b2b2c607...624di0\` | block parser | \`block-parser\` (bbbb2172...) already exports everything in it except \`envelopesOf\` and \`tapscriptOf\`, and 23 functions more. |
+| \`5ea902d2...06f1i0\` | Brotli encoder | CommonJS (\`module.exports\`): throws when a browser loads it as a script. |
+| \`5e90767b...b417i0\` | matter-js 0.20.0 | Inscribed as \`text/plain\`. 0.19.0 (\`matter\`) has a JavaScript content type and stays the registered one. |
+| \`b28c3fc9...d4aei0\` | tweakpane | Base64 of a gzip file, to be unpacked by a helper module. \`lil-gui\` loads directly. |
+| \`b969fd35...d47bi0\` | Draco decoder script | \`gltf-draco\` already decodes Draco. three.js's own DRACOLoader asks for this file by name under a folder, which an inscription id cannot provide. |
+| \`77ef4bc8...dbc9i0\`, \`fcacfdd7...8147i0\` | TextGeometry, FontLoader | Import three r163 by id, so R3F profile only, and none of the lists names a typeface font on chain to load with them. |
+| \`17c80665...0ae4i0\`, \`b0c6f21d...2a45i0\`, \`238a4f4f...8e93i0\` | three.js r180 core, WebGPU, TSL | Ask for the same \`./three.core.min.js\` as r185, and one page can map that to one core. r185 is the newer set. |
+| \`d5b866ca...440bi0\`, \`6b8a3261...2e9ai0\` | three.js r176, r172 | Chunks of an app build: their exports are mangled (\`$\`, \`A\`, \`B\` ...), so they cannot stand in for \`three\`. |
+| \`8f968eb8...7dd4i0\`, \`2dbdf9eb...66abi0\` | three.js r159, OnChainMonkey three.js | r159 is a clean module but older than every profile here; the OnChainMonkey copy is gzip inside an HTML page. |
+| \`7f403153...e874i0\` and about 20 more | boppleton's first React set: React 18.2.0, fiber 8.13.7, drei 9.80.7, its-fine, react-spring parts, timeline-composer, patch-material ... | Wired to each other by id around React 18.2.0. Loaded beside the registry's React 18.3.1 set they put a second React on the page, and hooks fail. |
+| \`44740a1f...6a39i0\`, \`c7af6124...b267i0\`, \`8fa5d44b...700ei0\`, \`3280180e...aa66i0\`, \`6200e560...65b8i0\`, \`fbf7d45f...6542i0\` | Tone.js 14, fflate 0.6.10, maath 0.6.0, OrdJS 0.1.0-beta, a second BufferGeometryUtils, a second OrbitControls | Older or duplicate copies of modules already registered. |
+| \`96236d4a...950bi0\`, \`02d11118...4d7ei0\`, \`242c31db...12d9i0\`, \`5a9b4f09...79b6i0\` and others | signal, eventery, miniplex-bucket, zustand-middleware 3.7.2, prop-types, react-merge-refs, bidi-js, node_process, isWebGL2Available, toCreasedNormals, importers | Small support modules of that first set, read but not loaded in a browser here. Nothing registered imports them, and the registered set covers the same ground (\`miniplex\` exports Bucket, \`buffer-geometry-utils\` has toCreasedNormals). node_process imports \`./node_events.js\`, which is not an inscription. |
+| \`3af8500b...e7adi0\`, \`f08e2652...f602i0\`, \`f3d99d08...baf4i0\`, \`638cc094...7c31i0\` | WebGL fluid simulation, WGSL atmosphere shaders, SimplexNoise, gzipLoader | A demo page's script, one project's shader strings, and two helpers that need globals the stack does not set. |
 
 ## Not on chain yet: worth inscribing
 
 | Gap | Note |
 |---|---|
-| three.js addons built for r178 as one matched set: OrbitControls, KTX2Loader, the loaders | The r163 builds work on r178 today (checked above), but nothing guarantees that for later three.js releases. KTX2 textures cannot be loaded at all. |
-| three.js WebGPU build (\`three.webgpu.js\`, TSL) | Separate file from \`three.module.js\`. Nothing found on chain. |
+| KTX2 / Basis texture decoding | No KTX2Loader or transcoder found on chain: KTX2 textures cannot be loaded at all. |
+| An import map inscription for the r185 set | The registry's plain profile is that map, tested, but it lives in this repository. Inscribed, any page could load one script and get three, three/webgpu, three/tsl and the addons that were checked against them. |
 | three.js r186 or later | r186 (September 2026) added a native Gaussian-splat renderer and loaders. |
-| A matched R3F set on a current three.js | The whole React group is pinned to r163. Reinscribing fiber and drei against r178 or later would let both profiles share one three.js. |
+| A matched R3F set on a current three.js | The whole React group is pinned to r163, and so are troika-three-text and model-viewer. Reinscribing fiber and drei against r185 would let every profile share one three.js. React 19 and fiber 9 are not on chain either. |
+| troika-three-text 0.49 or later | The inscribed 0.47.2 throws on three.js r185, so the plain profile has no text-in-3D library. |
 | Rapier as a single-purpose module without the React layer | \`loadRapier()\` gets there from the existing parts; a dedicated entry module would let any inscription import it by id. |
 | A way to verify a wallet signature (BIP-322) in the browser | \`signMessage()\` produces signatures; nothing on chain checks one. |
-| This stack's runtime | \`npm run build:module\` produces it (about 8 KB brotli). Inscribed on a sat, every game imports it instead of bundling it. |
+| This stack's runtime | \`npm run build:module\` produces it (about 9 KB brotli). Inscribed on a sat, every game imports it instead of bundling it. |
 
 ## Sources
 
@@ -126,6 +171,8 @@ Facts that only showed up by loading the modules, and that the registry and runt
 - OrdJS: https://github.com/jerryfane/OrdJS
 - Recursive endpoints: https://docs.ordinals.com/inscriptions/recursion.html
 - Lumamesh: https://lumamesh.com
+- boppleton's inscribed-packages list, and the react-three-fiber import map v3 it leads to (\`ordengine-importmap\`)
+- A BitmapIndexer index of inscribed code: the three.js r185 set, the controls and most of the classic scripts
 `
 fs.writeFileSync('docs/INSCRIPTIONS.md', out)
 

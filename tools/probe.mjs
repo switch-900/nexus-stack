@@ -18,7 +18,7 @@ import * as esbuild from 'esbuild'
 import { launch, freePort } from './browser.mjs'
 import { loadRegistry } from './vite-plugin-ordinals.js'
 import { ordGet } from './ord-client.js'
-import { checks } from './probe-checks.mjs'
+import { checks, before } from './probe-checks.mjs'
 
 const only = process.argv.slice(2).filter((a) => !a.startsWith('-'))
 const write = process.argv.includes('--write')
@@ -117,6 +117,7 @@ async function probeProfile(browser, mode, label) {
       const target = mod.kind === 'part' ? `/r/inscription/${mod.ref}` : mod.path
       Object.assign(row, await page.eval(headProbe(target)))
       if (row.status !== 200) throw new Error(`HTTP ${row.status}`)
+      if (before[mod.name]) await page.eval(before[mod.name], { timeoutMs: 120_000 })
       if (mod.kind === 'esm') {
         Object.assign(row, await scanImports(mod))
         Object.assign(row, await page.eval(esmProbe(mod.name), { timeoutMs: 120_000 }))
@@ -159,7 +160,7 @@ const out = { probedAt: new Date().toISOString(), profiles: { ...previous.profil
 let failed = 0
 try {
   for (const [mode, label] of [
-    ['development', 'default'],
+    ['stack', 'default'],
     ['r3f', 'r3f'],
   ]) {
     console.log(`\n${label} profile`)

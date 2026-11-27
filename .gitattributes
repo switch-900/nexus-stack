@@ -1,0 +1,2 @@
+# one line ending everywhere, so Windows checkouts do not rewrite files
+* text=auto eol=lf

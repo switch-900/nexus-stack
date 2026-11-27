@@ -9,6 +9,9 @@ import * as THREE from 'three'
  *
  * `update` runs at a fixed rate (deterministic: safe to mirror across peers),
  * `frame` runs once per rendered frame with the interpolation factor.
+ *
+ * Pass `renderer` to use your own, for example the WebGPU renderer from 'three/webgpu':
+ *   createEngine({ parent, renderer: new WebGPURenderer({ antialias: true }) })
  */
 export function createEngine({
   parent = document.body,
@@ -17,8 +20,8 @@ export function createEngine({
   antialias = true,
   background = 0x05070d,
   fov = 55,
+  renderer = new THREE.WebGLRenderer({ antialias, powerPreference: 'high-performance' }),
 } = {}) {
-  const renderer = new THREE.WebGLRenderer({ antialias, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, maxDpr))
   parent.appendChild(renderer.domElement)
 

@@ -1,14 +1,14 @@
-// End-to-end test: the stack and the built examples, in a real browser,
-// against live chain data from your ord server.
+// End-to-end test, in a real browser against live chain data from your ord server.
 //
 //   npm run test:e2e              everything
-//   npm run test:e2e -- --shots   also save screenshots to dist/e2e/
+//   npm run test:e2e -- --shots   also save a screenshot of your game to dist/e2e/
 //
-// Part 1 serves the source through the dev server and calls the runtime
-// directly (chain reads, Bitmap data, Rapier, glTF, the wallet layer).
-// Part 2 builds every profile, serves the exact files you would inscribe
-// with `vite preview`, and plays them: the district must come from chain,
-// two browsers must see each other, a wallet must connect.
+// Part 1 serves the source through the dev server and calls the stack directly
+// (chain reads, Bitmap data, Rapier, glTF, wallet, multiplayer, React). It does
+// not depend on your game. Part 2 builds your game and the runtime module and
+// serves the exact files you would inscribe, under ord's security policy: your
+// game must load without errors. It checks nothing about what the game shows;
+// add your own checks there.
 //
 // Checks marked (net) need services outside ord: the Lumamesh relay and
 // WebRTC. They are reported but do not fail the run unless --strict is given,
@@ -16,9 +16,12 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import zlib from 'node:zlib'
+import crypto from 'node:crypto'
 import { build, createServer, preview } from 'vite'
 import { launch, freePort } from './browser.mjs'
 import { ordJson } from './ord-client.js'
+import { refToPath } from './vite-plugin-ordinals.js'
 
 // the six parts of Rapier's JavaScript: a real multi-part brotli stream to decode
 const COMPAT_JS_PARTS = [
@@ -35,7 +38,7 @@ const shots = process.argv.includes('--shots')
 const BITMAP = 840000
 const results = []
 // on GitHub a failure is also an annotation, so it can be read without opening the log
-const annotate = (text) => process.env.GITHUB_ACTIONS && console.log(`::error title=e2e::${String(text).replace(/s+/g, ' ').slice(0, 400)}`)
+const annotate = (text) => process.env.GITHUB_ACTIONS && console.log(`::error title=e2e::${String(text).replace(/\s+/g, ' ').slice(0, 400)}`)
 let doing = 'starting the browser'
 const check = (name, ok, detail = '', { net = false } = {}) => {
   const soft = net && !strict
@@ -75,13 +78,16 @@ Stopped after 15 minutes, stuck in: ${doing}`)
   process.exit(1)
 }, 15 * 60_000).unref()
 
+// a page with no icon asks for /favicon.ico and logs the 404: not an error of ours
+const realErrors = (p) => p.errors.filter((e) => !/favicon/.test(e))
+
 const browser = await launch()
 let failed = false
 try {
   // ------------------------------------------------------------------ part 1
   console.log('\nRuntime, from source (dev server)\n')
   doing = 'starting the dev server'
-  const dev = await createServer({ logLevel: 'error', server: { port: await freePort(), host: '127.0.0.1', strictPort: true } })
+  const dev = await createServer({ mode: 'stack', logLevel: 'error', server: { port: await freePort(), host: '127.0.0.1', strictPort: true } })
   await dev.listen()
   const devUrl = dev.resolvedUrls.local[0].replace(/\/$/, '')
   const page = await browser.page()
@@ -145,7 +151,7 @@ try {
       return { parcel0: p.claimed ? 'claimed' : 'unclaimed' }`),
   )
 
-  await attempt('district: mesh, heightAt, slotAt on three r178', () =>
+  await attempt('district: mesh, heightAt, slotAt on the plain three.js', () =>
     run(`
       const THREE = await import('three')
       const d = stack.buildDistrict(stack.standInDistrict(1))
@@ -171,28 +177,37 @@ try {
       return { version: RAPIER.version(), restsAt: +y.toFixed(3), loadMs: Math.round(performance.now() - t) }`, 180_000),
   )
 
-  await attempt('physics: the on-chain brotli decoder gives the same bytes as the browser', () =>
-    run(
+  // Few browsers can unpack brotli themselves, so comparing the on-chain decoder with
+  // "the browser's" often compares it with itself. Node's brotli is the reference instead.
+  await attempt('physics: the on-chain brotli decoder unpacks Rapier to the same bytes as Node does', async () => {
+    const out = await run(
       `
       const { joinParts, brotliDecode } = await import('/src/stack/physics.js')
       const packed = await joinParts(${JSON.stringify(COMPAT_JS_PARTS)})
-      const native = await brotliDecode(packed)
+      let browserCan = true
+      try { new DecompressionStream('br') } catch { browserCan = false }
       const Native = globalThis.DecompressionStream
       globalThis.DecompressionStream = undefined // a browser without brotli streams
-      let fallback
+      let unpacked
       try {
-        fallback = await brotliDecode(packed)
+        unpacked = await brotliDecode(packed)
       } finally {
         globalThis.DecompressionStream = Native
       }
       if (typeof globalThis.BrotliDecode !== 'function') throw new Error('the on-chain decoder was not used')
-      if (native.length !== fallback.length || native.some((b, i) => b !== fallback[i])) throw new Error('the decoders disagree')
-      return { packed: packed.length, unpacked: native.length }`,
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', unpacked))
+      let binary = ''
+      for (let i = 0; i < packed.length; i += 0x8000) binary += String.fromCharCode(...packed.subarray(i, i + 0x8000))
+      return { browserCan, packed: btoa(binary), unpacked: unpacked.length, sha256: [...digest].map((b) => b.toString(16).padStart(2, '0')).join('') }`,
       180_000,
-    ),
-  )
+    )
+    const packed = Buffer.from(out.packed, 'base64')
+    const reference = zlib.brotliDecompressSync(packed)
+    if (crypto.createHash('sha256').update(reference).digest('hex') !== out.sha256) throw new Error(`the on-chain decoder gave ${out.unpacked} bytes that differ from Node's ${reference.length}`)
+    return { packed: packed.length, unpacked: out.unpacked, browserHasItsOwnDecoder: out.browserCan }
+  })
 
-  await attempt('assets: glTF loader from chain parses a model on r178', () =>
+  await attempt('assets: glTF loader from chain parses a model', () =>
     run(`
       const gltf = ${JSON.stringify(triangleGltf())}
       const url = URL.createObjectURL(new Blob([gltf], { type: 'model/gltf+json' }))
@@ -261,75 +276,150 @@ try {
     { net: true },
   )
 
+  await attempt('libs: the newer on-chain libraries load by registry name', () =>
+    run(`
+      const THREE = await import('three')
+      const { OrbitControls } = await stack.libs.orbitControls()
+      const camera = new THREE.PerspectiveCamera()
+      camera.position.set(0, 2, 5)
+      new OrbitControls(camera, document.createElement('div')).update()
+      const CANNON = await stack.libs.cannon()
+      const world = new CANNON.World()
+      world.gravity.set(0, -9.82, 0)
+      const body = new CANNON.Body({ mass: 1, shape: new CANNON.Sphere(0.5) })
+      body.position.set(0, 5, 0)
+      world.addBody(body)
+      for (let i = 0; i < 60; i++) world.step(1 / 60)
+      if (!(body.position.y < 5)) throw new Error('cannon body did not fall')
+      const { GUI } = await stack.libs.lilGui()
+      const Exporter = await stack.libs.gltfExporter()
+      const gltf = await new Promise((resolve) => new Exporter().parse(new THREE.Mesh(new THREE.BoxGeometry()), resolve, {}))
+      if (gltf.meshes?.length !== 1) throw new Error('GLTFExporter did not export the mesh')
+      const seedrandom = await stack.libs.seedrandom()
+      if (new seedrandom('a')() !== new seedrandom('a')()) throw new Error('seedrandom is not deterministic')
+      return { orbit: 'ok', cannon: CANNON.version, gui: typeof GUI, exported: gltf.meshes.length + ' mesh' }`),
+  )
+
+  await attempt('engine: createEngine drives the WebGPU renderer, on the same three.js as the district', async () => {
+    const out = await run(`
+      const THREE = await import('three')
+      const { WebGPURenderer } = await import('three/webgpu')
+      const host = document.getElementById('app')
+      host.style.cssText = 'width:320px;height:240px'
+      const renderer = new WebGPURenderer({ antialias: false })
+      const game = stack.createEngine({ parent: host, renderer })
+      if (game.renderer !== renderer) throw new Error('the engine made its own renderer')
+      const d = stack.buildDistrict(stack.standInDistrict(1))
+      if (!(d.mesh instanceof THREE.InstancedMesh)) throw new Error('the district is on another three.js')
+      game.scene.add(d.mesh, new THREE.AmbientLight(0xffffff, 2))
+      game.camera.position.set(0, 30, 30)
+      game.camera.lookAt(0, 0, 0)
+      let frames = 0
+      game.add({ frame() { frames++ } })
+      game.start()
+      const t0 = performance.now()
+      while (frames < 5) {
+        if (performance.now() - t0 > 30000) throw new Error('no frames in 30 s')
+        await new Promise((r) => setTimeout(r, 50))
+      }
+      game.stop()
+      return { three: 'r' + THREE.REVISION, backend: renderer.backend.isWebGPUBackend ? 'webgpu' : 'webgl2', frames }`)
+    if (realErrors(page).length) throw new Error(realErrors(page)[0].slice(0, 200))
+    return out
+  })
+
+  // two players find each other through the real Lumamesh relay
+  const other = await browser.page()
+  await attempt(
+    'multiplayer: two browsers find each other through Lumamesh',
+    async () => {
+      const room = 'nexus-stack-e2e-' + crypto.randomBytes(6).toString('hex') // nobody else is in it
+      const join = async (p, nick) => {
+        await p.goto(`${devUrl}/tools/probe.html`)
+        await p.eval(
+          `import('/src/stack/index.js').then(async (s) => { window.__room = await s.joinRoom('${room}', { nick: '${nick}' }) })`,
+          { timeoutMs: 90_000 },
+        )
+      }
+      await join(page, 'alice')
+      await join(other, 'bob')
+      for (const p of [page, other]) await p.waitFor('window.__room.peers.size === 1', { timeoutMs: 90_000 })
+      await page.eval('window.__room.leave()')
+      await other.eval('window.__room.leave()')
+      return 'two players met'
+    },
+    { net: true },
+  )
+  await other.close()
+
   doing = 'closing the dev server'
   await page.close()
   await dev.close()
 
+  // React Three Fiber from chain, with the stack's hooks
+  doing = 'starting the r3f dev server'
+  const react = await createServer({ mode: 'r3f', logLevel: 'error', server: { port: await freePort(), host: '127.0.0.1', strictPort: true } })
+  await react.listen()
+  const reactPage = await browser.page()
+  await attempt('react: the r3f profile renders a district with the stack\'s hooks', async () => {
+    await reactPage.goto(`${react.resolvedUrls.local[0].replace(/\/$/, '')}/tools/probe.html`)
+    const out = await reactPage.eval(
+      `(async () => {
+        const THREE = await import('three')
+        const { createElement: h, useEffect } = await import('react')
+        const { createRoot } = await import('react-dom/client')
+        const { Canvas } = await import('@react-three/fiber')
+        const { useDistrict } = await import('/src/stack/react.js')
+        const host = document.getElementById('app')
+        host.style.cssText = 'width:320px;height:240px'
+        const parcels = await new Promise((resolve, reject) => {
+          const District = () => {
+            const district = useDistrict(${BITMAP}, { fallback: false })
+            useEffect(() => { if (district) resolve(district.layout.slots.length) }, [district])
+            return district ? h('primitive', { object: district.mesh }) : null
+          }
+          createRoot(host).render(h(Canvas, { onError: reject }, h(District)))
+          setTimeout(() => reject(new Error('the district never arrived')), 90000)
+        })
+        return { three: 'r' + THREE.REVISION, parcels }
+      })()`,
+      { timeoutMs: 150_000 },
+    )
+    if (out.three !== 'r163') throw new Error(`three is ${out.three}`)
+    if (realErrors(reactPage).length) throw new Error(realErrors(reactPage)[0].slice(0, 200))
+    return out
+  })
+  doing = 'closing the r3f dev server'
+  await reactPage.close()
+  await react.close()
+
   // ------------------------------------------------------------------ part 2
   console.log('\nBuilt files (vite preview)\n')
-  doing = 'building the examples'
-  for (const mode of ['production', 'r3f', '2d', 'module']) await build({ mode, logLevel: 'error' })
+  doing = 'building your game and the runtime module'
+  for (const mode of ['production', 'module']) await build({ mode, logLevel: 'error' })
   const served = await preview({ logLevel: 'error', preview: { port: await freePort(), host: '127.0.0.1', strictPort: true } })
   const base = served.resolvedUrls.local[0].replace(/\/$/, '')
-  if (shots) fs.mkdirSync('dist/e2e', { recursive: true })
-  const realErrors = (p) => p.errors.filter((e) => !/favicon/.test(e))
 
-  for (const [file, label, wants] of [
-    ['index.html', 'three.js build', /parcels on chain/],
-    ['r3f.html', 'R3F build', /bitmap/],
-    ['2d.html', '2D (Phaser) build', /parcels on chain/],
-  ]) {
+  await attempt("your game: the built page loads under ord's security policy without errors", async () => {
     const p = await browser.page()
-    if (owner) await p.init(fakeWallet(owner))
-    await attempt(`${label}: loads from chain and renders`, async () => {
-      await p.goto(`${base}/${file}?bitmap=${BITMAP}&nick=e2e`)
-      await p.waitFor(`${wants}.test(document.getElementById('hud')?.textContent || '') && !!document.querySelector('canvas')`, { timeoutMs: 90_000 })
-      await new Promise((r) => setTimeout(r, 2500)) // a few frames, and time for late errors
-      const hud = await p.eval(`document.getElementById('hud').textContent`)
-      if (/STAND-IN/.test(hud)) throw new Error('rendered a stand-in district')
-      if (realErrors(p).length) throw new Error(realErrors(p)[0].slice(0, 200))
-      const shot = path.resolve('dist', shots ? 'e2e' : '.', `${file.replace('.html', '')}.e2e.png`)
-      await p.screenshot(shot)
-      const bytes = fs.statSync(shot).size
-      if (!shots) fs.rmSync(shot)
-      // a blank or single-colour canvas compresses to a few KB
-      if (bytes < 12_000) throw new Error(`screenshot is only ${bytes} bytes: nothing drawn?`)
-      return hud.replace(/\s+/g, ' ').slice(0, 90)
-    })
-    if (owner && file !== '2d.html')
-      await attempt(`${label}: wallet button connects and the district shows as yours`, async () => {
-        await p.eval(`document.getElementById('wallet').click()`)
-        await p.waitFor(`/yours/.test(document.getElementById('hud').textContent)`, { timeoutMs: 60_000 })
-        return p.eval(`document.getElementById('wallet').textContent`)
-      })
+    await p.goto(`${base}/index.html`)
+    await new Promise((r) => setTimeout(r, 20_000)) // long enough to read a district from chain and draw it
+    if (shots) {
+      fs.mkdirSync('dist/e2e', { recursive: true })
+      await p.screenshot(path.resolve('dist/e2e/game.png'))
+    }
+    if (realErrors(p).length) throw new Error(realErrors(p)[0].slice(0, 200))
     await p.close()
-  }
-
-  // two players in the same district see each other through the real Lumamesh relay
-  const a = await browser.page()
-  const b = await browser.page()
-  await attempt(
-    'multiplayer: two browsers in one district find each other through Lumamesh',
-    async () => {
-      const room = Math.floor(Math.random() * 800000) // a quiet district, so the only peer is ours
-      await a.goto(`${base}/index.html?bitmap=${room}&nick=alice`)
-      await b.goto(`${base}/2d.html?bitmap=${room}&nick=bob`)
-      const peers = (p) => p.waitFor(`/peers 1/.test(document.getElementById('hud').textContent)`, { timeoutMs: 90_000 })
-      await Promise.all([peers(a), peers(b)])
-      return `3D and 2D builds joined district ${room}`
-    },
-    { net: true },
-  )
-  await a.close()
-  await b.close()
+    return 'no errors'
+  })
 
   await attempt('module build: imports as one module with the whole runtime', async () => {
     const p = await browser.page()
-    await p.goto(`${devUrlFor(base)}`)
+    await p.goto(`${base}/module.manifest.json`) // any page on this origin that is not the game
     const keys = await p.eval(
       `(async () => {
         const map = document.createElement('script'); map.type = 'importmap'
-        map.textContent = JSON.stringify({ imports: { three: ${JSON.stringify(threePath())} } })
+        map.textContent = ${JSON.stringify(JSON.stringify({ imports: moduleImportMap() }))}
         document.head.appendChild(map)
         return Object.keys(await import('/module.js')).sort()
       })()`,
@@ -354,14 +444,11 @@ const bad = results.filter((r) => !r.ok).length
 console.log(`\n${bad || failed ? `${bad} check(s) failed` : 'all passed'} (${results.length} checks)`)
 process.exit(bad || failed ? 1 : 0)
 
-// a page on the preview origin that is not one of the games: the 404 page still has the origin
-function devUrlFor(base) {
-  return `${base}/index.manifest.json`
-}
-
-function threePath() {
-  const reg = JSON.parse(fs.readFileSync('inscriptions.json', 'utf8'))
-  return `/content/${reg.modules.three.ref}`
+// what the module build's manifest says its page must map: registry name -> chain path
+function moduleImportMap() {
+  const reg = JSON.parse(fs.readFileSync('inscriptions.json', 'utf8')).modules
+  const names = JSON.parse(fs.readFileSync('dist/module.manifest.json', 'utf8')).importMap
+  return Object.fromEntries(names.map((name) => [name, refToPath(reg[name].ref)]))
 }
 
 function triangleGltf() {

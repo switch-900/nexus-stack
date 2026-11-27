@@ -90,8 +90,22 @@ export default function ordinals(options = {}) {
     timeoutMs: 15_000,
     shareMs: 4000, // how long one chain answer is reused; a new block shows at most this late in dev
     module: { entry: 'src/module.js', fileName: 'module.js' },
-    // vite --mode <name> picks a profile from inscriptions.json and an HTML entry
-    modes: { r3f: { profile: 'r3f', html: 'r3f.html' }, '2d': { html: '2d.html' } },
+    // the profile from inscriptions.json your game uses: undefined (plain three.js) or 'r3f'
+    profile: undefined,
+    // modes the tools use to ask for a profile, whatever the game uses
+    modes: { stack: {}, r3f: { profile: 'r3f' }, module: {} },
+    // src/config.js ships with this name; the build says so until it is changed
+    starterName: 'my-nexus-game',
+    // What ord sends with every inscription (ord's src/subcommand/server/r.rs). Preview
+    // sends it with every built page, so whatever the policy would refuse on chain is
+    // refused here first. ORD_CSP=0 turns it off.
+    csp:
+      process.env.ORD_CSP === '0'
+        ? []
+        : [
+            "default-src 'self' 'unsafe-eval' 'unsafe-inline' data: blob:",
+            "default-src *:*/content/ *:*/blockheight *:*/blockhash *:*/blockhash/ *:*/blocktime *:*/r/ 'unsafe-eval' 'unsafe-inline' data: blob:",
+          ],
     ...options,
   }
 
@@ -101,8 +115,7 @@ export default function ordinals(options = {}) {
   let isModuleBuild = false
   let outDir = 'dist'
   let htmlName = 'index.html'
-  let modeCfg = null
-  let modeName = ''
+  let profile
   let logger = console
   const npmCache = new Map()
 
@@ -362,6 +375,8 @@ export default function ordinals(options = {}) {
     for (const d of deps) lines.push(`      ${d.name.padEnd(24)} ${d.path}${d.pinned ? '   [pinned]' : ''}${d.status !== 'verified' ? `   [${d.status || 'unverified'}]` : ''}`)
     if (importMapNames.length) lines.push(`    import map kept for: ${importMapNames.join(', ')}`)
     const issues = lint(html)
+    if (!isModuleBuild && html.includes(opt.starterName))
+      issues.push(`the game is still called "${opt.starterName}": change it in src/config.js, or its players share rooms with every other unrenamed game`)
     for (const i of issues) lines.push(`    ! ${i}`)
     const floating = deps.filter((d) => d.ref.startsWith('sat:') && !d.pinned)
     if (floating.length)
@@ -387,14 +402,12 @@ export default function ordinals(options = {}) {
     config(config, env) {
       // the real path: Vite's HTML handling breaks when a Windows drive letter's case differs from the disk's
       root = fs.realpathSync.native(path.resolve(config.root || process.cwd()))
-      modeName = env.mode
-      modeCfg = opt.modes[env.mode] || null
-      reg = loadRegistry(path.resolve(root, opt.registry), modeCfg?.profile, {
+      profile = opt.modes[env.mode] ? opt.modes[env.mode].profile : opt.profile
+      reg = loadRegistry(path.resolve(root, opt.registry), profile, {
         lock: opt.pin ? readLock(path.resolve(root, opt.lockFile)) : null,
       })
       isBuild = env.command === 'build'
       isModuleBuild = isBuild && env.mode === 'module'
-      if (modeCfg?.html) htmlName = modeCfg.html
       return {
         root,
         base: './',
@@ -411,9 +424,8 @@ export default function ordinals(options = {}) {
           ...(isModuleBuild
             ? { lib: { entry: path.resolve(root, opt.module.entry), formats: ['es'], fileName: () => opt.module.fileName } }
             : {}),
-          emptyOutDir: false, // index.html, r3f.html and module.js share dist/
+          emptyOutDir: false, // index.html and module.js share dist/
           rollupOptions: {
-            ...(modeCfg?.html && !isModuleBuild ? { input: path.resolve(root, modeCfg.html) } : {}),
             // registry names are turned into chain paths by resolveId below
             external: isOrdPath,
             // "/content/..." looks like a filesystem path to rollup; keep it verbatim
@@ -457,9 +469,14 @@ export default function ordinals(options = {}) {
 
     configureServer(server) {
       server.middlewares.use(middleware())
-      if (modeCfg?.html) logger.info(`\n  [ord] ${modeCfg.profile || modeName} profile: open /${modeCfg.html}\n`)
+      if (profile) logger.info(`\n  [ord] ${profile} profile\n`)
     },
     configurePreviewServer(server) {
+      if (opt.csp.length)
+        server.middlewares.use((req, res, next) => {
+          if (/\.html$/.test((req.url || '').split('?')[0])) res.setHeader('content-security-policy', opt.csp)
+          next()
+        })
       server.middlewares.use(middleware())
     },
 

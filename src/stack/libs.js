@@ -7,9 +7,11 @@
 //
 // Each returns the module exactly as inscribed. docs/EXPORTS.md lists what
 // every one exports, recorded by loading it from chain (`npm run probe`).
-// Everything here works with plain three.js r178. Libraries that need React
-// (drei, postprocessing, zustand, the composer suite, @react-three/rapier)
-// are imported by name in the R3F profile instead.
+// Everything here works with the plain profile's three.js (r185). The WebGPU
+// set (three/webgpu, three/tsl, three-addons-webgpu, tsl-textures) is imported
+// by name, like three itself. Libraries that need React (drei, postprocessing,
+// zustand, the composer suite, @react-three/rapier) are imported by name in the
+// R3F profile instead.
 
 import { once } from './sdk.js'
 import toneUrl from 'ord-url:tone'
@@ -19,6 +21,16 @@ import matterUrl from 'ord-url:matter'
 import gsapUrl from 'ord-url:gsap'
 import animeUrl from 'ord-url:anime'
 import signerUrl from 'ord-url:scure-btc-signer'
+import cannonUrl from 'ord-url:cannon'
+import glMatrixUrl from 'ord-url:gl-matrix'
+import voronoiUrl from 'ord-url:voronoi'
+import seedrandomUrl from 'ord-url:seedrandom'
+import nippleUrl from 'ord-url:nipplejs'
+import lilGuiUrl from 'ord-url:lil-gui'
+import jszipUrl from 'ord-url:jszip'
+import tfUrl from 'ord-url:tensorflow'
+import tinySynthUrl from 'ord-url:webaudio-tinysynth'
+import gltfExporterUrl from 'ord-url:gltf-exporter'
 
 // models and avatars
 /** { GLTFLoader, DRACOLoader, MeshoptDecoder }. loadGLTF() in assets.js wires them together. */
@@ -37,6 +49,10 @@ export const meshBvh = /* @__PURE__ */ once(() => import('three-mesh-bvh'))
 export const bufferGeometryUtils = /* @__PURE__ */ once(() => import('buffer-geometry-utils'))
 /** camera-controls 2.7: the class. Call CameraControls.install({ THREE }) once before `new`. */
 export const cameraControls = /* @__PURE__ */ once(() => import('camera-controls').then((m) => m.default))
+/** { OrbitControls }: new OrbitControls(camera, renderer.domElement), then controls.update() each frame */
+export const orbitControls = /* @__PURE__ */ once(() => import('orbit-controls'))
+/** { TransformControls }: the move / rotate / scale gizmo. Add it to the scene, then controls.attach(object). */
+export const transformControls = /* @__PURE__ */ once(() => import('transform-controls'))
 
 // game architecture
 /** miniplex ECS: { World, Query, Bucket, queue } */
@@ -53,6 +69,12 @@ export const shaderNoise = /* @__PURE__ */ once(() => import('shader-noise'))
 export const fflate = /* @__PURE__ */ once(() => import('fflate'))
 /** cbor-x: { encode, decode, Encoder, Decoder, ... } */
 export const cbor = /* @__PURE__ */ once(() => import('cbor-x'))
+/** pako 2.1: { gzip, ungzip, deflate, inflate, ... } */
+export const pako = /* @__PURE__ */ once(() => import('pako'))
+
+// ui without a compile step
+/** htm 3.1: const html = htm.bind(React.createElement), then html`<div>...</div>` */
+export const htm = /* @__PURE__ */ once(() => import('htm').then((m) => m.default))
 
 // bitcoin
 /** bitmon: { MondrianLayout, getPatternArray, getMondrian, ... } */
@@ -96,3 +118,36 @@ export const gsap = () => script(gsapUrl, 'gsap')
 export const anime = () => script(animeUrl, 'anime')
 /** @scure/btc-signer 1.6: build, sign and decode transactions and PSBTs */
 export const btcSigner = () => script(signerUrl, 'scureBtcSigner')
+
+// physics, maths, procedural
+/** cannon.js 0.6: 3D rigid bodies in plain JavaScript. Lighter than Rapier, no wasm. */
+export const cannon = () => script(cannonUrl, 'CANNON')
+/** gl-matrix 3.4: { vec2, vec3, vec4, mat3, mat4, quat, ... } on typed arrays */
+export const glMatrix = () => script(glMatrixUrl, 'glMatrix')
+/** Voronoi (the constructor): new Voronoi().compute(sites, { xl, xr, yt, yb }) -> { cells, edges, vertices } */
+export const voronoi = () => script(voronoiUrl, 'Voronoi')
+/** seedrandom: new seedrandom('seed') -> () => number. For ported code; rng() is the chain-seeded one. */
+export const seedrandom = () => script(seedrandomUrl).then(() => Math.seedrandom)
+/** TensorFlow.js 4.22. 1.4 MB of script: call it when it is needed, not at startup. */
+export const tf = () => script(tfUrl, 'tf')
+
+// input and tools
+/** nipplejs 0.9: on-screen joystick, nipplejs.create({ zone, mode: 'static', position }) */
+export const nipple = () => script(nippleUrl, 'nipplejs')
+/** lil-gui 0.20: const { GUI } = await libs.lilGui(); new GUI().add(object, 'key', min, max) */
+export const lilGui = () => script(lilGuiUrl, 'lil')
+/** JSZip 3.10 (the constructor) */
+export const jszip = () => script(jszipUrl, 'JSZip')
+/** WebAudioTinySynth (the constructor): a General MIDI synth, synth.send([0x90, 60, 100]). Create it from a click. */
+export const tinySynth = () => script(tinySynthUrl, 'WebAudioTinySynth')
+
+/**
+ * GLTFExporter (the class): new Exporter().parse(object, (gltf) => {}, { binary: true }).
+ * It is a script from the old examples/js that assigns THREE.GLTFExporter, so
+ * window.THREE is given a writable copy of three.js first.
+ */
+export const gltfExporter = /* @__PURE__ */ once(async () => {
+  window.THREE = { ...(window.THREE || (await import('three'))) }
+  await script(gltfExporterUrl)
+  return window.THREE.GLTFExporter
+})

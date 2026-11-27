@@ -1,9 +1,10 @@
 // React hooks over the same runtime the plain three.js build uses.
-// Use with `npm run dev:r3f` / `npm run build:r3f` (profile "r3f" in inscriptions.json).
+// Needs the r3f profile (set `profile: 'r3f'` in vite.config.js).
+// Kept out of ./index.js so a plain three.js game never loads React.
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useThree } from '@react-three/fiber'
-import { ord, createInput, joinRoom, loadDistrict, buildDistrict, bitmapInfo, connectWallet, disconnectWallet } from '../stack/index.js'
+import { ord, createInput, joinRoom, loadDistrict, buildDistrict, bitmapInfo, connectWallet, disconnectWallet } from './index.js'
 
 /** Current Bitcoin block height, re-rendering on every new block. null until known. */
 export function useBlockHeight(intervalMs) {

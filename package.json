@@ -10,13 +10,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "dev:r3f": "vite --mode r3f",
-    "dev:2d": "vite --mode 2d",
     "build": "vite build",
-    "build:r3f": "vite build --mode r3f",
-    "build:2d": "vite build --mode 2d",
     "build:module": "vite build --mode module",
-    "build:all": "vite build && vite build --mode r3f && vite build --mode 2d && vite build --mode module",
     "preview": "vite preview",
     "verify": "node tools/verify.js",
     "pin": "node tools/verify.js --pin",
@@ -24,7 +19,6 @@
     "docs": "node tools/catalogue.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "test:e2e": "node tools/e2e.mjs",
-    "test:net": "node --no-warnings tools/test-net-scale.mjs",
     "preflight": "npm test && npm run verify && npm run test:e2e"
   },
   "devDependencies": {
@@ -32,7 +26,7 @@
     "esbuild": "^0.28.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "three": "0.178.0",
+    "three": "0.185.0",
     "vite": "^7.3.0"
   }
 }
