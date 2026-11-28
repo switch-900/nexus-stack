@@ -18,7 +18,7 @@
     "pin": "node tools/verify.js --pin",
     "probe": "node tools/probe.mjs",
     "docs": "node tools/catalogue.mjs",
-    "lab": "vite --open /lab.html",
+    "lab": "vite --config vite.lab.config.js --open /lab.html",
     "lab:bench": "node lab/bench.mjs",
     "lab:check": "node tools/lab-check.mjs",
     "test": "node --test \"test/*.test.mjs\"",
@@ -26,6 +26,7 @@
     "preflight": "npm test && npm run verify && npm run test:e2e"
   },
   "devDependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
     "@react-three/fiber": "^8.18.0",
     "esbuild": "^0.28.0",
     "react": "^18.3.1",

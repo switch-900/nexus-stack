@@ -7,21 +7,21 @@
 import { createServer } from 'vite'
 import { launch, freePort } from './browser.mjs'
 const port = await freePort()
-const server = await createServer({ server: { port, host: '127.0.0.1' }, logLevel: 'warn' })
+const server = await createServer({ configFile: 'vite.lab.config.js', server: { port, host: '127.0.0.1' }, logLevel: 'warn' })
 await server.listen()
 const browser = await launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=1280,720'] })
 try {
-  for (const query of ['players=1000&boxes=20000', 'players=2000&boxes=100000', 'players=1000&boxes=0&moving=0.1']) {
+  for (const query of ['players=1000&boxes=20000', 'players=2000&boxes=100000&moving=0.1', 'players=300&boxes=0&physics=2000', 'players=300&boxes=5000&gpu=webgpu']) {
     const page = await browser.page()
     await page.goto(`http://127.0.0.1:${port}/lab.html?${query}`)
     let stats = null
-    for (let i = 0; i < 40 && !(stats && stats.shown >= 100 && i > 8); i++) {
+    for (let i = 0; i < 40 && !(stats?.ready && stats.shown >= 100 && i > 8); i++) {
       await new Promise((r) => setTimeout(r, 1000))
       stats = await page.eval('window.__lab || null').catch((e) => ({ error: String(e) }))
     }
     console.log(query, JSON.stringify(stats))
     const errors = (page.errors || []).filter((e) => !e.includes('favicon'))
-    if (errors.length || !stats || stats.error || stats.shown < stats.players - 1) {
+    if (errors.length || !stats?.ready || stats.error || stats.shown < stats.players - 1 || !stats.drawCalls || !stats.wallet?.signed || stats.wallet.ownedAfter !== stats.wallet.ownedBefore + 1) {
       console.error('FAILED', errors)
       process.exitCode = 1
     }
