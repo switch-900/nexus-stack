@@ -14,8 +14,14 @@ export function createInput(el = document.body) {
   let lookY = 0
   let actionQueued = false
 
+  // keys typed into a text field (a search box, even inside a shadow root) are not for the game
+  const typing = (e) => {
+    const el = e.composedPath?.()[0] ?? e.target
+    return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+  }
   const onKey = (down) => (e) => {
     if (down) {
+      if (typing(e)) return
       if (e.code === 'Space' && !keys.has('Space')) actionQueued = true
       keys.add(e.code)
     } else keys.delete(e.code)

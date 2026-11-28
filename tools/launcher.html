@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  Test launcher. It loads build/index.html and runs it on ordinals.com, with no page of its own.
+
+  It hands the build to a receiver inscription through window.name, and the receiver
+  writes it into its own page. So the build runs with ordinals.com's address, /content
+  and /r, and security policy, before you pay to inscribe it.
+
+    (nothing)   the build takes over this tab
+    ?frame      the build runs in a full-screen ordinals.com frame: use it if the tab
+                shows the receiver's "No build payload found" page, which means the
+                browser dropped the hand-off
+    ?bitmap=…   everything else in the address is passed on to the build
+
+  Not the same as an inscription: the page's address is the receiver's, so ord.selfId()
+  is null and a district that cannot be read falls back to a stand-in instead of failing.
+  The receiver rebuilds the page after loading it, which can cut off wallet extensions.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading build</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#ccc;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+p{margin:0;padding:16px}
+a{color:#f7931a}
+</style>
+</head>
+<body>
+<script>
+(async () => {
+  // The latest inscription on this sat reads the build from window.name and renders it.
+  // Whoever holds the sat decides what that code is.
+  const RECEIVER = 'https://ordinals.com/r/sat/25483050759410/at/-1/content'
+
+  const say = (html) => (document.body.innerHTML = '<p>' + html + '</p>')
+  const params = new URLSearchParams(location.search)
+  const framed = params.has('frame')
+  params.delete('frame')
+  const target = RECEIVER + (params.size ? '?' + params : '')
+
+  // Back from ordinals.com: do not send the visitor straight there again
+  if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+    say('<a href="">Run the build again</a>')
+    return
+  }
+
+  const response = await fetch('./build/index.html?t=' + Date.now(), { cache: 'no-store' }).catch(() => null)
+  if (!response?.ok) return say('No build at build/index.html' + (response ? ' (HTTP ' + response.status + ')' : '') + '.')
+  const payload = JSON.stringify({ type: 'ordinal-window-name-render', html: await response.text() })
+
+  if (framed) {
+    const frame = document.createElement('iframe')
+    frame.name = payload
+    frame.allow = 'autoplay; clipboard-write; fullscreen; gamepad; microphone'
+    frame.src = target
+    document.body.appendChild(frame)
+    return
+  }
+
+  // Browsers can empty window.name on the way to another site. Replacing a history entry,
+  // instead of adding one, lets the tab and its name carry across.
+  window.name = payload
+  history.pushState(null, '', location.href)
+  location.replace(target)
+})()
+</script>
+<noscript><p>This launcher needs JavaScript.</p></noscript>
+</body>
+</html>

@@ -21,7 +21,12 @@ const input = createInput(game.renderer.domElement)
 
 // ---- world: one box per transaction in the block ----------------------------
 
-const layout = await loadDistrict(bitmapNumber)
+// in an inscription this throws if the chain cannot be read: say so on screen
+const layout = await loadDistrict(bitmapNumber).catch((err) => {
+  status.district = `cannot read this district from chain (${err.message})`
+  drawHud()
+  throw err
+})
 const district = buildDistrict(layout)
 status.district = layout.standIn ? 'STAND-IN LAYOUT (no ord server)' : `${layout.slots.length} parcels`
 drawHud()

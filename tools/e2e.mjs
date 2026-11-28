@@ -37,12 +37,14 @@ const strict = process.argv.includes('--strict')
 const shots = process.argv.includes('--shots')
 const BITMAP = 840000
 const results = []
+const skipped = []
 // on GitHub a failure is also an annotation, so it can be read without opening the log
 const annotate = (text) => process.env.GITHUB_ACTIONS && console.log(`::error title=e2e::${String(text).replace(/\s+/g, ' ').slice(0, 400)}`)
 let doing = 'starting the browser'
 const check = (name, ok, detail = '', { net = false } = {}) => {
   const soft = net && !strict
   results.push({ ok: ok || soft })
+  if (!ok && soft) skipped.push(`${name} (${String(detail).slice(0, 120).split('\n')[0]})`)
   if (!ok && !soft) annotate(`${name}: ${detail}`)
   console.log(`${ok ? 'PASS' : soft ? 'SKIP' : 'FAIL'}  ${name}${net ? ' (net)' : ''}${detail ? `  (${detail})` : ''}`)
   return ok
@@ -328,6 +330,60 @@ try {
     return out
   })
 
+  await attempt('components: <bitmap-search> looks names up on chain and hands over the pick', () =>
+    run(
+      `
+      const { bitmapSearch } = await import('/src/stack/components.js')
+      let picked = null
+      const el = bitmapSearch({ onSelect: (r) => (picked = r) })
+      const found = await el.search('840000')
+      if (!found?.claimed || !/^bc1/.test(found.owner)) throw new Error('840000: ' + JSON.stringify(found))
+      el.shadowRoot.querySelector('.result').click()
+      if (picked?.name !== '840000.bitmap') throw new Error('onSelect did not get the pick')
+      const parcel = await el.search('0.840000.bitmap')
+      if (parcel?.parcelNumber !== 0) throw new Error('parcel: ' + JSON.stringify(parcel))
+      let error = null
+      el.addEventListener('bitmap-error', (e) => (error = e.detail.error.message))
+      if ((await el.search('999999999')) !== null || !/does not exist yet/.test(error)) throw new Error('future block: ' + error)
+      await el.search('<img src=x>')
+      if (el.shadowRoot.querySelector('img')) throw new Error('typed text was parsed as HTML')
+      return { district: found.name, parcel: parcel.name }`,
+      150_000,
+    ),
+  )
+
+  await attempt('components: keys typed in a search box do not move the player', () =>
+    run(`
+      const { bitmapSearch } = await import('/src/stack/components.js')
+      const input = stack.createInput(document.getElementById('app'))
+      const el = bitmapSearch()
+      const field = el.shadowRoot.querySelector('input')
+      const press = (target, type, code) => target.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true, composed: true }))
+      press(field, 'keydown', 'KeyW')
+      press(field, 'keydown', 'Space')
+      if (input.move.y !== 0 || input.action()) throw new Error('typing moved the player')
+      press(document.body, 'keydown', 'KeyW')
+      if (input.move.y !== 1) throw new Error('the game stopped hearing keys')
+      press(field, 'keyup', 'KeyW')
+      if (input.move.y !== 0) throw new Error('a key released in the box stayed down')
+      return 'typing stays in the box'`),
+  )
+
+  await attempt(
+    'components: the 0NS search box finds registered names',
+    () =>
+      run(
+        `
+        const { nameSearch } = await import('/src/stack/components.js')
+        const el = await nameSearch({ limit: 5 })
+        const matches = await el.search('a')
+        if (!el.shadowRoot || !matches?.length) throw new Error('no names found')
+        return { matches: matches.length, first: matches[0].name }`,
+        150_000,
+      ),
+    { net: true },
+  )
+
   // two players find each other through the real Lumamesh relay
   const other = await browser.page()
   await attempt(
@@ -430,8 +486,11 @@ try {
     return `${keys.length} exports`
   })
 
+  // Not awaited: close() waits for every open connection to finish. A finished CI run hung
+  // here until the watchdog failed it. The process exits below.
   doing = 'closing the preview server'
-  await new Promise((resolve) => served.httpServer.close(resolve))
+  served.httpServer.closeAllConnections?.()
+  served.httpServer.close()
 } catch (err) {
   failed = true
   annotate(`${doing}: ${err.message}`)
@@ -441,7 +500,10 @@ try {
 }
 
 const bad = results.filter((r) => !r.ok).length
-console.log(`\n${bad || failed ? `${bad} check(s) failed` : 'all passed'} (${results.length} checks)`)
+const summary = `${bad || failed ? `${bad} check(s) failed` : 'all passed'} (${results.length} checks)`
+console.log(`\n${summary}`)
+// on GitHub, readable without opening the log: the result, and what was skipped
+if (process.env.GITHUB_ACTIONS) console.log(`::notice title=e2e::${summary}${skipped.length ? `; skipped: ${skipped.join(' | ')}` : ''}`)
 process.exit(bad || failed ? 1 : 0)
 
 // what the module build's manifest says its page must map: registry name -> chain path

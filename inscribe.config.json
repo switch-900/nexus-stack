@@ -1,0 +1,9 @@
+{
+  "$comment": "Read by `npm run build:inscribe`. developerFee is paid by whoever inscribes a build, on top of network fees, once per transaction; it is shown to them before they open the inscriber. With no address, no developer fee is added.",
+  "developerFee": {
+    "address": "bc1p4auasmhx25pw9dmxlfkrkx4a4mqtjz8esaheucen87rsyjsxskksesf58g",
+    "amountSats": 2500,
+    "description": "Nexus Stack developer fee"
+  },
+  "inscriberUrl": "https://0rdinals.com/oodinals"
+}

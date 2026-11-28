@@ -1,0 +1,43 @@
+# Publishes a test page for your game on GitHub Pages: the launcher, and the build of
+# the latest commit on main. Turn it on once: Settings, Pages, Source: "GitHub Actions".
+name: test page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:inscribe -- --no-open
+
+      # the launcher at the root; at build/index.html your game with a "Ready to inscribe"
+      # button; and at inscribe.html the page listing what would be inscribed
+      - run: mkdir -p _site/build && cp tools/launcher.html _site/index.html && cp dist/test.html _site/build/index.html && cp dist/inscribe.html _site/inscribe.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
