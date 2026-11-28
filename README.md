@@ -4,6 +4,11 @@ A starter kit for games and apps that live on Bitcoin as inscriptions, and in Bi
 
 The heavy parts (3D engine, physics, wallets, multiplayer, Bitmap data) are **already inscribed**. Your game loads them from the chain, so the file you inscribe holds little more than your own code. The starter builds to about 6 KB.
 
+[![Ready to inscribe: open here](https://img.shields.io/badge/Ready_to_inscribe-Open_here-f7931a?style=for-the-badge&logo=bitcoin&logoColor=white)](https://switch-900.github.io/nexus-stack/inscribe.html)
+[![Play it on ordinals.com](https://img.shields.io/badge/Play_it-on_ordinals.com-1b2233?style=for-the-badge)](https://switch-900.github.io/nexus-stack/)
+
+> These buttons open the **Nexus Stack starter**, built from this repository. In your own copy, replace `switch-900.github.io/nexus-stack` in both links with `YOUR-NAME.github.io/YOUR-GAME` (after [turning on your test page](#optional-test-it-on-ordinalscom-before-inscribing)), or they will keep opening the starter instead of your game.
+
 ## Quick start
 
 ### 1. What you need
