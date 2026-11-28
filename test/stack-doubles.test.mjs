@@ -1,5 +1,5 @@
-// The stack's wallet, names, market and Bitmap wrappers, run against the lab's
-// stand-in SDKs and made-up chain (lab/sim/). This tests src/stack/, with no
+// The stack's wallet, names, market and Bitmap wrappers, run against the
+// stand-in SDKs and made-up chain in test/doubles/. This tests src/stack/, with no
 // chain, no wallet extension and no bitcoin. The real SDKs are exercised by
 // `npm run test:e2e`.
 
@@ -7,8 +7,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { register } from 'node:module'
 
-register('../lab/node-hooks.mjs', import.meta.url)
-const { world } = await import('../lab/sim/world.js')
+register('./doubles/node-hooks.mjs', import.meta.url)
+const { world } = await import('./doubles/world.js')
 const wallet = await import('../src/stack/wallet.js')
 const names = await import('../src/stack/names.js')
 const market = await import('../src/stack/market.js')
@@ -165,7 +165,7 @@ test('bitmap: claims in the layout, and owner checks that follow a sale', async 
 
 test('1,000 players each claim a parcel over the room: every claim checked, every liar caught', async (t) => {
   fresh(t)
-  const { mesh } = await import('../lab/sim/lumamesh.js')
+  const { mesh } = await import('./doubles/lumamesh.js')
   const N = 1000
   const layout = await bitmap.loadDistrict(840000)
   const parcels = layout.slots.length

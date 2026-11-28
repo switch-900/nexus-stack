@@ -3,17 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>My Nexus Game</title>
+<title>Nexus Stack Showcase</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;color:#e8ecf4;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;touch-action:none;-webkit-user-select:none;user-select:none}
 #app{position:fixed;inset:0}
-#hud{position:fixed;left:12px;top:10px;right:12px;pointer-events:none;text-shadow:0 1px 2px #000}
+#hud{position:fixed;left:12px;top:10px;right:12px;pointer-events:none;text-shadow:0 1px 2px #000;white-space:pre-wrap}
+#panel{position:fixed;left:8px;right:8px;bottom:38px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#panel button{font:inherit;color:#e8ecf4;background:#1b2233cc;border:1px solid #3a4763;border-radius:6px;padding:7px 10px}
+#panel button:active{background:#f7931a;color:#000}
 #hint{position:fixed;left:0;right:0;bottom:14px;text-align:center;opacity:.6;pointer-events:none}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="hud"></div>
+<div id="panel"></div>
 <div id="hint">WASD or left thumb to move · drag to look</div>
 <script type="module" src="/src/main.js"></script>
 </body>

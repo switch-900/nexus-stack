@@ -1,11 +1,11 @@
-// npm run lab:bench
+// npm run bench
 // One real player (the joinRoom() wrapper) in a simulated room of N, everyone
 // else a bot moving at the send rate. Prints what the room costs that player.
-// Simulated: see the note at the top of lab/sim-mesh.js.
+// Simulated: see the note at the top of src/sim/mesh.js.
 
 import { joinRoom } from '../src/stack/net.js'
-import { createSimMesh } from './sim-mesh.js'
-import { addBots } from './bots.js'
+import { createSimMesh } from '../src/sim/mesh.js'
+import { addBots } from '../src/sim/bots.js'
 
 const HZ = 12
 const SECONDS = 3

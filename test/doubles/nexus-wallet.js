@@ -1,5 +1,5 @@
 // Stand-in for Nexus OnchainWalletConnect: the calls src/stack/wallet.js makes,
-// answered from the lab world.
+// answered from the test world.
 import { world } from './world.js'
 
 export const DEFAULT_MOBILE_WALLET_NAMES = ['UniSat', 'Xverse']

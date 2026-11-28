@@ -1,5 +1,5 @@
 // Stand-in for the Oodinals Nexus Loader: the calls src/stack/market.js makes.
-// Buying and inscribing change who holds what in the lab world. No bitcoin moves.
+// Buying and inscribing change who holds what in the test world. No bitcoin moves.
 import { world } from './world.js'
 import * as NexusWalletConnect from './nexus-wallet.js'
 

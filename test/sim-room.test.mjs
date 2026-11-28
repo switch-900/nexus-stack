@@ -1,12 +1,12 @@
 // joinRoom() in a 1,000-player room, over the simulated partial mesh in
-// lab/sim-mesh.js. Every player here is a real joinRoom() wrapper. This tests
+// src/sim/mesh.js. Every player here is a real joinRoom() wrapper. This tests
 // the stack's own multiplayer code at that size; it does not test Lumamesh,
-// the relay or WebRTC. `npm run lab:bench` prints the costs.
+// the relay or WebRTC. `npm run bench` prints the costs.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { joinRoom } from '../src/stack/net.js'
-import { createSimMesh } from '../lab/sim-mesh.js'
+import { createSimMesh } from '../src/sim/mesh.js'
 
 const N = 1000
 

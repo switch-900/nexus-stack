@@ -1,4 +1,4 @@
-// A made-up Bitcoin for the lab: wallets, inscriptions and who holds them,
+// A made-up Bitcoin for the tests: wallets, inscriptions and who holds them,
 // Bitmap claims, 0NS names and OODL listings, all in memory. The stand-in SDKs
 // beside this file read and change it, and install() answers the ord reads the
 // stack makes (/r/inscription/<id>) from it.

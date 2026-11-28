@@ -1,5 +1,7 @@
 # Nexus Stack
 
+> **This copy is the Nexus Stack Showcase**: the stack with its starter game replaced by one page that uses every part of it, including a simulated crowd of up to 2,000 players. It builds, tests and publishes exactly as the stack does. See [SHOWCASE.md](SHOWCASE.md).
+
 A starter kit for games and apps that live on Bitcoin as inscriptions, and in Bitmap.
 
 The heavy parts (3D engine, physics, wallets, multiplayer, Bitmap data) are **already inscribed**. Your game loads them from the chain, so the file you inscribe holds little more than your own code. The starter builds to about 6 KB.

@@ -1,5 +1,5 @@
 // Stand-in for the Bitmap SDK: the calls src/stack/bitmap.js makes. The layout
-// is the stack's own made-up district, with claims taken from the lab world.
+// is the stack's own made-up district, with claims taken from the test world.
 import { world } from './world.js'
 
 // loaded when first used: bitmap.js is what loads this module, so importing it at the top would be a circle
@@ -12,7 +12,7 @@ export async function getBitmapMondrian(number, { includeClaims = false } = {}) 
   const slots = includeClaims
     ? layout.slots.map((s) => ({ ...s, claimed: !!entry?.parcels.has(s.parcelNumber), inscriptionId: entry?.parcels.get(s.parcelNumber) ?? null }))
     : layout.slots
-  return { width: layout.width, height: layout.height, slots, source: 'lab world', bitmapClaimed: !!entry?.inscriptionId, bitmapInscriptionId: entry?.inscriptionId ?? null }
+  return { width: layout.width, height: layout.height, slots, source: 'test world', bitmapClaimed: !!entry?.inscriptionId, bitmapInscriptionId: entry?.inscriptionId ?? null }
 }
 export async function validateBitmap(number) {
   const id = world.bitmaps.get(number)?.inscriptionId

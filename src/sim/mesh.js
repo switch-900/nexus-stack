@@ -1,8 +1,9 @@
-// A simulated Lumamesh for load testing: thousands of room members in one
-// process, no relay, no WebRTC. Pass it to joinRoom() as `mesh`:
+// A simulated Lumamesh: thousands of room members in one page, with no relay and
+// no WebRTC. The showcase uses it for its crowd, and the tests for 1,000-player
+// rooms. Pass it to joinRoom() as `mesh`:
 //
 //   const sim = createSimMesh({ degree: 6 })
-//   const room = await joinRoom('lab', { mesh: sim })
+//   const room = await joinRoom('crowd', { mesh: sim })
 //
 // What it models: a partial mesh. Each member holds about `degree` direct links
 // and a broadcast floods across them, each member passing a message on once.
