@@ -19,6 +19,7 @@
     "probe": "node tools/probe.mjs",
     "docs": "node tools/catalogue.mjs",
     "lab": "vite --config vite.lab.config.js --open /lab.html",
+    "lab:build": "vite build --config vite.lab.config.js",
     "lab:bench": "node lab/bench.mjs",
     "lab:check": "node tools/lab-check.mjs",
     "test": "node --test \"test/*.test.mjs\"",
