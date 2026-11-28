@@ -12,7 +12,7 @@ The stress page is built the way a game is: **one HTML file** (`dist-lab/lab.htm
 | `npm run lab:build` | Builds the stress page as one file, `dist-lab/lab.html`, with the usual size and fee report. `npx vite preview --config vite.lab.config.js` then serves it at `/lab.html`. |
 | `npm run lab:check` | Opens the stress page in headless Chrome, on the dev server at four settings and then as the built file, and fails if one errors or does not draw. |
 
-The test page workflow publishes the built lab beside the game: once this is on `main`, open `https://YOUR-NAME.github.io/YOUR-GAME/lab/?players=1000` to run it on ordinals.com.
+The lab is kept apart from the game: it lives on its own branch and is not part of the game's test page. To run the built lab on ordinals.com, host two files anywhere static: `tools/launcher.html` as `index.html`, and `dist-lab/lab.html` as `build/index.html`. Opening the first hands the second to ordinals.com, as the game's test page does.
 
 ## What stands in for what
 

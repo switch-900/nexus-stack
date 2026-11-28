@@ -36,10 +36,6 @@ jobs:
       # button; and at inscribe.html the page listing what would be inscribed
       - run: mkdir -p _site/build && cp tools/launcher.html _site/index.html && cp dist/test.html _site/build/index.html && cp dist/inscribe.html _site/inscribe.html
 
-      # the stress lab at lab/, run on ordinals.com by the same launcher
-      - run: npm run lab:build
-      - run: mkdir -p _site/lab/build && cp tools/launcher.html _site/lab/index.html && cp dist-lab/lab.html _site/lab/build/index.html
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
