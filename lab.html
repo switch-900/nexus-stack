@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Stack stress lab</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#05070d;color:#e8ecf4;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#app{position:fixed;inset:0}
+#hud{position:fixed;left:12px;top:10px;white-space:pre;pointer-events:none;text-shadow:0 1px 2px #000}
+#hint{position:fixed;left:12px;right:12px;bottom:12px;opacity:.65;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="hud">starting</div>
+<div id="hint">Simulated room: no relay, no WebRTC. Try ?players=1000&amp;boxes=100000&amp;degree=6&amp;hz=12&amp;moving=1</div>
+<script type="module" src="/lab/main.js"></script>
+</body>
+</html>

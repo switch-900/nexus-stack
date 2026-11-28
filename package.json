@@ -18,6 +18,9 @@
     "pin": "node tools/verify.js --pin",
     "probe": "node tools/probe.mjs",
     "docs": "node tools/catalogue.mjs",
+    "lab": "vite --open /lab.html",
+    "lab:bench": "node lab/bench.mjs",
+    "lab:check": "node tools/lab-check.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "test:e2e": "node tools/e2e.mjs",
     "preflight": "npm test && npm run verify && npm run test:e2e"
